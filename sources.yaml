@@ -1,0 +1,31 @@
+# Source of truth for this marketplace.
+#
+# Each entry under `plugins` is one group: an installable plugin whose skills live in
+# plugins/<name>/skills/. Own skills are just directories there and need no entry.
+# Skills copied from other repositories are declared under `imports`.
+#
+# After editing, run: mise run sync
+#
+# plugins[]:
+#   name:         Required. Group and plugin name; also the directory under plugins/.
+#   description:  Required. Shown in plugin listings.
+#   category:     Required. Free-form listing category.
+#   imports[]:    Optional. Skills copied from GitHub repositories.
+#     repo:       Required. Source repository as OWNER/REPO.
+#     license:    Required. SPDX identifier of the source repository's license.
+#     ref:        Optional. Tag or commit SHA to pin to. Pinned skills are skipped by
+#                 `mise run skills:update`. Unpinned skills track the latest release,
+#                 or the default branch when the repository has no releases.
+#     skills[]:   Required. Path of each skill directory inside the source repository.
+#                 The last path segment becomes the directory name here.
+
+marketplace:
+  name: zbiljic
+  description: Personal agent skills, grouped by kind of work
+  owner:
+    name: Nemanja Zbiljić
+
+plugins:
+  - name: dev
+    description: General development workflow
+    category: Coding

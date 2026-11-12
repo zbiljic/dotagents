@@ -1,0 +1,15 @@
+{
+  "name": "zbiljic",
+  "description": "Personal agent skills, grouped by kind of work",
+  "owner": {
+    "name": "Nemanja Zbiljić"
+  },
+  "plugins": [
+    {
+      "name": "dev",
+      "source": "./plugins/dev",
+      "description": "General development workflow",
+      "category": "Coding"
+    }
+  ]
+}

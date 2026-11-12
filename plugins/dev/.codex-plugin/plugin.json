@@ -1,0 +1,13 @@
+{
+  "name": "dev",
+  "description": "General development workflow",
+  "author": {
+    "name": "Nemanja Zbiljić"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "dev",
+    "shortDescription": "General development workflow",
+    "category": "Coding"
+  }
+}
