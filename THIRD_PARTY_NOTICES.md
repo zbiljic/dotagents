@@ -5,4 +5,4 @@ license text of each source repository under licenses/.
 
 | Path | Source | License | License text |
 |---|---|---|---|
-
+| `plugins/dev/skills/improve` | [shadcn/improve](https://github.com/shadcn/improve) | MIT | [licenses/shadcn-improve.txt](licenses/shadcn-improve.txt) |

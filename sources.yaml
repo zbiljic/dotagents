@@ -29,3 +29,8 @@ plugins:
   - name: dev
     description: General development workflow
     category: Coding
+    imports:
+      - repo: shadcn/improve
+        license: MIT
+        skills:
+          - skills/improve

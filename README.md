@@ -34,6 +34,7 @@ To install from a local checkout, use its path instead of `zbiljic/agentskills`.
 
 | Group | Skill | What it does |
 |---|---|---|
+| `dev` | `improve` | Audits a codebase read-only and writes prioritized implementation plans for other agents to execute ([shadcn/improve](https://github.com/shadcn/improve)) |
 | `dev` | `zcommit` | Commits the current changes with a short subject, and a body only when it adds something |
 
 ## Usage
