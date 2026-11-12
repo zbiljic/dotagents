@@ -6,3 +6,7 @@
 __pycache__/
 *.py[codz]
 *$py.class
+
+## Imported skills ship files the global gitignore would drop
+!/plugins/**/AGENTS.md
+!/plugins/**/CLAUDE.md

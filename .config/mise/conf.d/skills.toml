@@ -1,0 +1,31 @@
+[tasks."skills:sync"]
+description = "Import the skills declared in sources.yaml that are not on disk yet"
+usage = 'flag "--prune" help="Delete imported skills that sources.yaml no longer declares"'
+run = '''
+  set -e
+  if [ "${usage_prune:-false}" = "true" ]; then
+    scripts/node.sh scripts/sync-skills.mjs --prune
+  else
+    scripts/node.sh scripts/sync-skills.mjs
+  fi
+'''
+
+[tasks."skills:check"]
+description = "Fail when imported skills on disk and sources.yaml disagree"
+run = "scripts/node.sh scripts/sync-skills.mjs --check"
+
+[tasks."skills:outdated"]
+description = "Show which imported skills have upstream changes"
+run = '''
+  for dir in plugins/*/skills; do
+    scripts/gh.sh skill update --dir "$dir" --dry-run
+  done
+'''
+
+[tasks."skills:update"]
+description = "Pull upstream changes into imported skills (review the diff before committing)"
+run = '''
+  for dir in plugins/*/skills; do
+    scripts/gh.sh skill update --dir "$dir" --all
+  done
+'''
