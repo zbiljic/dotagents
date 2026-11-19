@@ -12,6 +12,12 @@
       "category": "Productivity"
     },
     {
+      "name": "zswift",
+      "source": "./skills/swift",
+      "description": "Swift, SwiftUI and macOS app development",
+      "category": "Coding"
+    },
+    {
       "name": "zextra",
       "source": "./skills/extra",
       "description": "Skills installed one at a time, when a project needs them",

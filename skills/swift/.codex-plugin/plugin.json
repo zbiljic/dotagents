@@ -1,0 +1,20 @@
+{
+  "name": "zswift",
+  "description": "Swift, SwiftUI and macOS app development",
+  "author": {
+    "name": "Nemanja Zbiljić"
+  },
+  "skills": [
+    "./macos-spm-app-packaging",
+    "./swift-concurrency-expert",
+    "./swiftui-liquid-glass",
+    "./swiftui-performance-audit",
+    "./swiftui-ui-patterns",
+    "./swiftui-view-refactor"
+  ],
+  "interface": {
+    "displayName": "zswift",
+    "shortDescription": "Swift, SwiftUI and macOS app development",
+    "category": "Coding"
+  }
+}
