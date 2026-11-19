@@ -1,11 +1,13 @@
-# Agent Skills
+# dotagents
 
-Agent Skills are folders of instructions, scripts, and resources that agents can discover and use to do things more accurately and efficiently.
+Like dotfiles, but for coding agents: my personal collection of agent skills,
+grouped into installable sets. One set is for every machine, and the others are
+each for one kind of project.
 
-These are the skills I use, grouped into sets: one for every machine, and one for each
-kind of project. Some are mine and some are copied from other repositories, with their
-source recorded so they can be updated. They follow the
-[Agent Skills](https://agentskills.io) format, so any agent that supports it can use them.
+Some skills are mine. The rest are copied in from other repositories and pinned
+to an upstream commit, so an update is a diff I can review. All of them follow
+the [Agent Skills](https://agentskills.io) format, so any agent that supports it
+can use them.
 
 ```
 skills/<set>/<name>/            →  a skill in a set, mine or copied
@@ -21,30 +23,33 @@ only tool needed.
 
 ```bash
 # See what is here
-npx skills add zbiljic/agentskills --list
+npx skills add zbiljic/dotagents --list
 
 # One skill, into the current project
-npx skills add zbiljic/agentskills --skill improve
+npx skills add zbiljic/dotagents --skill improve
 
 # A whole set, into the current project
-npx skills add zbiljic/agentskills/skills/swift --skill '*'
+npx skills add zbiljic/dotagents/skills/swift --skill '*'
 
 # The base set, for every project on this machine
-npx skills add zbiljic/agentskills/skills/base --skill '*' -g
+npx skills add zbiljic/dotagents/skills/base --skill '*' -g
 ```
 
 Run the set command once for each set a project needs. A project install writes
 `skills-lock.json`; commit it, and `npx skills install` restores the same skills in
 another checkout. To install from a local checkout, use its path instead of
-`zbiljic/agentskills`.
+`zbiljic/dotagents`.
 
 Claude Code and Codex can also install a set as a plugin. Nothing is copied into the
 project, and the set updates when the marketplace does:
 
 ```bash
-claude plugin marketplace add zbiljic/agentskills    # Claude Code
+# Claude Code
+claude plugin marketplace add zbiljic/dotagents
 claude plugin install zswift@zbiljic
-codex plugin marketplace add zbiljic/agentskills     # Codex
+
+# Codex
+codex plugin marketplace add zbiljic/dotagents
 codex plugin add zswift@zbiljic
 ```
 
@@ -107,8 +112,8 @@ copy edited by hand. The source's license goes to `licenses/`.
 
 **Manifests.** A generator writes `.claude-plugin/marketplace.json`, a Claude Code and a
 Codex `plugin.json` in each set, and `THIRD_PARTY_NOTICES.md`. Each set folder is one
-plugin, named with the `pluginPrefix` from `sets.json`. Codex and `npx skills` both read the Claude Code marketplace file, so there is
-only one.
+plugin, named with the `pluginPrefix` from `sets.json`. Codex and `npx skills` both
+read the Claude Code marketplace file, so there is only one.
 
 ## License
 
