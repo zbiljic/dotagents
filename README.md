@@ -59,11 +59,11 @@ the same skills have no prefix: `/zcommit`.
 
 ## Sets
 
-| Set | For | Skills |
-|---|---|---|
-| `base` | every machine and project | `zcommit`, and copies of `cli-gh`, `show-me` |
-| `extra` | picking from, one skill at a time | a copy of `improve` |
-| `swift` | Swift, SwiftUI and macOS apps | copies of six skills from [Dimillian/Skills](https://github.com/Dimillian/Skills) |
+| Set | For |
+|---|---|
+| `base` | every machine and project |
+| `extra` | picking from, one skill at a time |
+| `swift` | Swift, SwiftUI and macOS apps |
 
 My own skills:
 
@@ -71,7 +71,21 @@ My own skills:
 |---|---|---|
 | `zcommit` | `base` | Commits the current changes with a short subject, and a body only when it adds something |
 
-The source of every copied skill is listed in
+Copied skills:
+
+| Skill | Set | Source |
+|---|---|---|
+| `cli-gh` | `base` | [PaulRBerg/agent-skills](https://github.com/PaulRBerg/agent-skills) |
+| `show-me` | `base` | [humanlayer/skills](https://github.com/humanlayer/skills) |
+| `improve` | `extra` | [shadcn/improve](https://github.com/shadcn/improve) |
+| `macos-spm-app-packaging` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
+| `swift-concurrency-expert` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
+| `swiftui-liquid-glass` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
+| `swiftui-performance-audit` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
+| `swiftui-ui-patterns` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
+| `swiftui-view-refactor` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
+
+The pinned commit and license of each one is listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Maintain
