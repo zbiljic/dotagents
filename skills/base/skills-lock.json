@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "cli-gh": {
+      "source": "PaulRBerg/agent-skills",
+      "commit": "c9e5a34fce00a0aee0a93bd04d257b5cb71c0cb7",
+      "sourceType": "github",
+      "skillPath": "skills/cli-gh/SKILL.md",
+      "computedHash": "84792e8e9388d44d669231245ccad3a7181311fa2cf53fac944af81db4ba2d1f"
+    },
+    "show-me": {
+      "source": "humanlayer/skills",
+      "commit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329",
+      "sourceType": "github",
+      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
+      "computedHash": "0904362ca0f13fc69d88822bb1e7a72f27fd80b992b57ef89ef8a12c3fecce35"
+    }
+  }
+}

@@ -5,6 +5,8 @@
     "name": "Nemanja Zbiljić"
   },
   "skills": [
+    "./cli-gh",
+    "./show-me",
     "./zcommit"
   ]
 }

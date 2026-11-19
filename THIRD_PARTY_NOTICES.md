@@ -5,4 +5,6 @@ repositories, with the license text of each source repository under licenses/.
 
 | Path | Source | Commit | License text |
 |---|---|---|---|
+| `skills/base/cli-gh` | [PaulRBerg/agent-skills](https://github.com/PaulRBerg/agent-skills) | `c9e5a34fce00` | [licenses/PaulRBerg-agent-skills.txt](licenses/PaulRBerg-agent-skills.txt) |
+| `skills/base/show-me` | [humanlayer/skills](https://github.com/humanlayer/skills) | `4d69d20f6e9b` | [licenses/humanlayer-skills.txt](licenses/humanlayer-skills.txt) |
 | `skills/extra/improve` | [shadcn/improve](https://github.com/shadcn/improve) | `cac56e1ebd3c` | [licenses/shadcn-improve.txt](licenses/shadcn-improve.txt) |
