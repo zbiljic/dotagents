@@ -21,18 +21,26 @@ The repository is private, so each tool uses your existing GitHub credentials.
 [`npx skills`](https://github.com/vercel-labs/skills) works with any agent and is the
 only tool needed.
 
+To set up a machine, install the base set globally:
+
+```bash
+npx skills add zbiljic/dotagents/skills/base --skill '*' -g -a claude-code -a codex -y
+```
+
+`-a` names the agents to install for and `-y` skips the prompts. Change the `-a`
+values for other agents, or drop both to be asked.
+
+Everything else:
+
 ```bash
 # See what is here
 npx skills add zbiljic/dotagents --list
 
 # One skill, into the current project
-npx skills add zbiljic/dotagents --skill improve
+npx skills add zbiljic/dotagents --skill improve -a claude-code -a codex -y
 
 # A whole set, into the current project
-npx skills add zbiljic/dotagents/skills/swift --skill '*'
-
-# The base set, for every project on this machine
-npx skills add zbiljic/dotagents/skills/base --skill '*' -g
+npx skills add zbiljic/dotagents/skills/swift --skill '*' -a claude-code -a codex -y
 ```
 
 Run the set command once for each set a project needs. A project install writes
