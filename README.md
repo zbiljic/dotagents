@@ -2,102 +2,115 @@
 
 Agent Skills are folders of instructions, scripts, and resources that agents can discover and use to do things more accurately and efficiently.
 
-These are my skills, grouped into plugins so each kind of work loads only the skills it
-needs. They follow the [Agent Skills](https://agentskills.io) format, so any agent that
-supports it can use them. Skills from other repositories are copied in, with their
-source recorded so they can be updated.
+These are the skills I use, grouped into sets: one for every machine, and one for each
+kind of project. Some are mine and some are copied from other repositories, with their
+source recorded so they can be updated. They follow the
+[Agent Skills](https://agentskills.io) format, so any agent that supports it can use them.
 
 ```
-sources.yaml       →  groups, and skills to import from other repos
-plugins/<group>/   →  one installable plugin per group
-installers         →  npx skills · agent plugin managers
+skills/<set>/<name>/            →  a skill in a set, mine or copied
+skills/<set>/skills-lock.json   →  source and commit of each copied skill
+skills/<name>/                  →  a skill of mine that belongs to no set
 ```
 
 ## Install
 
 The repository is private, so each tool uses your existing GitHub credentials.
+[`npx skills`](https://github.com/vercel-labs/skills) works with any agent and is the
+only tool needed.
 
 ```bash
-# Any agent that supports Agent Skills
-npx skills add zbiljic/agentskills --skill zcommit
+# See what is here
+npx skills add zbiljic/agentskills --list
 
-# A whole group, as a plugin, in agents with a plugin marketplace
+# One skill, into the current project
+npx skills add zbiljic/agentskills --skill improve
+
+# A whole set, into the current project
+npx skills add zbiljic/agentskills/skills/swift --skill '*'
+
+# The base set, for every project on this machine
+npx skills add zbiljic/agentskills/skills/base --skill '*' -g
+```
+
+Run the set command once for each set a project needs. A project install writes
+`skills-lock.json`; commit it, and `npx skills install` restores the same skills in
+another checkout. To install from a local checkout, use its path instead of
+`zbiljic/agentskills`.
+
+Claude Code and Codex can also install a set as a plugin. Nothing is copied into the
+project, and the set updates when the marketplace does:
+
+```bash
 claude plugin marketplace add zbiljic/agentskills    # Claude Code
-claude plugin install dev@zbiljic
+claude plugin install zswift@zbiljic
 codex plugin marketplace add zbiljic/agentskills     # Codex
-codex plugin add dev@zbiljic
+codex plugin add zswift@zbiljic
 ```
 
-To install from a local checkout, use its path instead of `zbiljic/agentskills`.
+A plugin is named after its set with a `z` in front, and its skills carry that name as
+a prefix: `/zbase:zcommit`, `/zswift:swiftui-ui-patterns`. Installed with `npx skills`,
+the same skills have no prefix: `/zcommit`.
 
-## Skills
+## Sets
 
-| Group | Skill | What it does |
+| Set | For | Skills |
 |---|---|---|
-| `dev` | `improve` | Audits a codebase read-only and writes prioritized implementation plans for other agents to execute ([shadcn/improve](https://github.com/shadcn/improve)) |
-| `dev` | `zcommit` | Commits the current changes with a short subject, and a body only when it adds something |
+| `base` | every machine and project | `zcommit`, and copies of `cli-gh`, `show-me` |
+| `extra` | picking from, one skill at a time | a copy of `improve` |
+| `swift` | Swift, SwiftUI and macOS apps | copies of six skills from [Dimillian/Skills](https://github.com/Dimillian/Skills) |
 
-## Usage
+My own skills:
 
-Ask for a skill by name, or describe the task and let the agent pick the skill from its
-description.
+| Skill | Set | What it does |
+|---|---|---|
+| `zcommit` | `base` | Commits the current changes with a short subject, and a body only when it adds something |
 
-```
-"commit this"            any agent
-/zcommit                 slash command, in agents that have them
-/dev:zcommit             Claude Code, when installed as a plugin
-```
+The source of every copied skill is listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Maintain
 
-Tasks run with [mise](https://mise.jdx.dev); `mise run` lists them.
+Maintenance tasks run with [mise](https://mise.jdx.dev) and need `node`, `gh` and
+`claude` on the host; `mise run` lists them. Installing skills needs none of this.
 
 ```
-mise run sync              import what sources.yaml declares, regenerate manifests
-mise run sync --prune      also delete imports that sources.yaml no longer declares
-mise run check             fail when skills, manifests and sources.yaml disagree
-mise run skills:outdated   show imported skills with upstream changes
-mise run skills:update     pull those changes; review the diff before committing
+mise run check                  fail when copies, lock files and manifests disagree
+mise run sync                   copy every locked skill in again, regenerate manifests
+mise run sets:add <set> <owner/repo> <skill>...   copy skills into a set and lock them
+mise run sets:update [set...]   move copied skills to their latest upstream commit
 ```
 
-**Own skill.** Create `plugins/<group>/skills/<name>/SKILL.md`. It needs no entry in
-`sources.yaml`.
+**Own skill.** Create `skills/<set>/<name>/SKILL.md`, or `skills/<name>/SKILL.md` for
+one that belongs to no set, then run `mise run manifests:gen`.
 
-**New group.** Add it under `plugins` in `sources.yaml`, then run `mise run sync`.
+**New set.** Add it to `sets.json`, put a skill in `skills/<set>/`, then run
+`mise run manifests:gen`.
 
-**Imported skill.** List it under the group's `imports`, then run `mise run sync`:
+**Copied skill.** `mise run sets:add swift Dimillian/Skills swiftui-ui-patterns`. To
+remove one, delete its folder and its entry in the set's `skills-lock.json`, then run
+`mise run manifests:gen`.
 
-```yaml
-- name: swift
-  description: Swift, SwiftUI and macOS app development
-  category: Coding
-  imports:
-    - repo: Dimillian/Skills
-      license: MIT
-      ref: 05ba982bfeb0d77d3c97d4542b0ee15034d05f84   # optional pin; skills:update skips it
-      skills:
-        - swiftui-ui-patterns
-```
+**Updates.** `mise run sets:update` rewrites the copies and the lock files. Review the
+diff before committing: a skill is instructions your agents will follow.
 
 ## How it works
 
-**Sources.** `sources.yaml` is the one file to edit. It names the marketplace, its
-groups, and the skills each group imports.
+**Lock files.** Each set's `skills-lock.json` is the file `npx skills` itself writes. It
+records the source repository and commit of every copied skill. Skills without an entry
+are my own.
 
-**Import.** `gh skill install` copies each declared skill into its group and records the
-source repository and version in the `SKILL.md` frontmatter. The source's license goes
-to `licenses/`. Because imports are copies, every upstream change arrives as a diff you
-review before committing.
+**Copies.** A task restores the lock file into a temporary project with `npx skills`
+and copies the result into the set, so a copy is exactly what `npx skills add` would
+install from the source. `mise run check` does the same and compares, which catches a
+copy edited by hand. The source's license goes to `licenses/`.
 
 **Manifests.** A generator writes `.claude-plugin/marketplace.json`, a Claude Code and a
-Codex `plugin.json` for each group, and `THIRD_PARTY_NOTICES.md`. Codex and
-`npx skills` both read the Claude Code marketplace file, so there is only one.
-
-**Tools.** Tasks use the host's `node`, `gh` and `yq`. When one is missing, its wrapper
-in `scripts/` has mise install the version set in `mise.toml`. `gh skill` is a preview
-feature of the GitHub CLI, so its flags may change.
+Codex `plugin.json` in each set, and `THIRD_PARTY_NOTICES.md`. Each set folder is one
+plugin, named with the `pluginPrefix` from `sets.json`. Codex and `npx skills` both read the Claude Code marketplace file, so there is
+only one.
 
 ## License
 
-MIT © Nemanja Zbiljić. Imported skills keep their own licenses; see
+MIT © Nemanja Zbiljić. Copied skills keep their own licenses; see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
