@@ -1,5 +1,0 @@
-[env]
-# Versions mise installs when the host has no usable copy
-GH_VERSION = "2.103.0"
-NODE_VERSION = "26.13.1"
-YQ_VERSION = "4.54.3"

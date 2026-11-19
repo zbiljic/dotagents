@@ -1,10 +1,10 @@
 [tasks."manifests:gen"]
-description = "Regenerate marketplace and plugin manifests from sources.yaml"
-run = "scripts/node.sh scripts/gen-manifests.mjs"
+description = "Regenerate the marketplace, plugin manifests and third-party notices"
+run = "node scripts/gen-manifests.mjs"
 
 [tasks."manifests:check"]
-description = "Fail when a generated manifest is missing or stale"
-run = "scripts/node.sh scripts/gen-manifests.mjs --check"
+description = "Fail when a generated file is missing or stale"
+run = "node scripts/gen-manifests.mjs --check"
 
 [tasks."manifests:validate"]
 description = "Validate the marketplace with Claude Code"

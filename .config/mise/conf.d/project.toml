@@ -1,16 +1,7 @@
 [tasks.sync]
-description = "Apply sources.yaml: import declared skills, then regenerate manifests"
-usage = 'flag "--prune" help="Delete imported skills that sources.yaml no longer declares"'
-run = '''
-  set -e
-  if [ "${usage_prune:-false}" = "true" ]; then
-    mise run skills:sync --prune
-  else
-    mise run skills:sync
-  fi
-  mise run manifests:gen
-'''
+description = "Copy locked third-party skills in, then regenerate manifests"
+run = "node scripts/vendor.mjs sync"
 
 [tasks.check]
-description = "Verify imports and manifests match sources.yaml and are valid"
-depends = ["skills:check", "manifests:check", "manifests:validate"]
+description = "Run every check"
+depends = ["sets:check", "manifests:check", "manifests:validate", "skills:list"]

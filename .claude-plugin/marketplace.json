@@ -1,15 +1,21 @@
 {
   "name": "zbiljic",
-  "description": "Personal agent skills, grouped by kind of work",
+  "description": "Personal agent skills, grouped into sets",
   "owner": {
     "name": "Nemanja Zbiljić"
   },
   "plugins": [
     {
-      "name": "dev",
-      "source": "./plugins/dev",
-      "description": "General development workflow",
-      "category": "Coding"
+      "name": "zbase",
+      "source": "./skills/base",
+      "description": "Skills for every machine and every project",
+      "category": "Productivity"
+    },
+    {
+      "name": "zextra",
+      "source": "./skills/extra",
+      "description": "Skills installed one at a time, when a project needs them",
+      "category": "Productivity"
     }
   ]
 }

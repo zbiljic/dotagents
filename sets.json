@@ -1,0 +1,20 @@
+{
+  "marketplace": {
+    "name": "zbiljic",
+    "description": "Personal agent skills, grouped into sets",
+    "pluginPrefix": "z",
+    "owner": {
+      "name": "Nemanja Zbiljić"
+    }
+  },
+  "sets": {
+    "base": {
+      "description": "Skills for every machine and every project",
+      "category": "Productivity"
+    },
+    "extra": {
+      "description": "Skills installed one at a time, when a project needs them",
+      "category": "Productivity"
+    }
+  }
+}

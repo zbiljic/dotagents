@@ -1,12 +1,8 @@
 # General
 .DS_Store
 
-## Python
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[codz]
-*$py.class
-
 ## Imported skills ship files the global gitignore would drop
-!/plugins/**/AGENTS.md
-!/plugins/**/CLAUDE.md
+!/skills/**/AGENTS.md
+!/skills/**/CLAUDE.md
+
+!/skills/*/skills-lock.json

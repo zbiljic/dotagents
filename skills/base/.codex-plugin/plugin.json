@@ -1,0 +1,15 @@
+{
+  "name": "zbase",
+  "description": "Skills for every machine and every project",
+  "author": {
+    "name": "Nemanja Zbiljić"
+  },
+  "skills": [
+    "./zcommit"
+  ],
+  "interface": {
+    "displayName": "zbase",
+    "shortDescription": "Skills for every machine and every project",
+    "category": "Productivity"
+  }
+}

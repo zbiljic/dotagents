@@ -1,8 +1,8 @@
 # Third-party notices
 
-Generated from sources.yaml; do not edit. Skills copied from other repositories, with the
-license text of each source repository under licenses/.
+Generated from each set's skills-lock.json; do not edit. Skills copied from other
+repositories, with the license text of each source repository under licenses/.
 
-| Path | Source | License | License text |
+| Path | Source | Commit | License text |
 |---|---|---|---|
-| `plugins/dev/skills/improve` | [shadcn/improve](https://github.com/shadcn/improve) | MIT | [licenses/shadcn-improve.txt](licenses/shadcn-improve.txt) |
+| `skills/extra/improve` | [shadcn/improve](https://github.com/shadcn/improve) | `cac56e1ebd3c` | [licenses/shadcn-improve.txt](licenses/shadcn-improve.txt) |

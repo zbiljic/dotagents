@@ -1,73 +1,77 @@
 #!/usr/bin/env node
-// Generates the Claude Code and Codex marketplace and plugin manifests, and
-// THIRD_PARTY_NOTICES.md, from sources.yaml.
+// Generates the plugin marketplace, a Claude Code and a Codex plugin manifest for each
+// set, and THIRD_PARTY_NOTICES.md, from sets.json and each set's skills-lock.json.
 // Usage: node scripts/gen-manifests.mjs [--check]
-//   --check  write nothing; exit 1 if any generated file is missing or stale
+//   --check  write nothing; exit 1 if a generated file is missing or stale
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { declaredImports, loadSources, root } from "./sources.mjs";
+import { config, licenseFile, lockedSkills, root, setDir, setNames, skillsIn } from "./sets.mjs";
 
 const check = process.argv.includes("--check");
-const sources = loadSources();
-const { marketplace, plugins } = sources;
-
+const { marketplace, sets } = config;
 const problems = [];
-const onDisk = readdirSync(join(root, "plugins"), { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name);
-const declared = plugins.map((plugin) => plugin.name);
-for (const name of onDisk) {
-  if (!declared.includes(name)) problems.push(`plugins/${name} is not listed in sources.yaml`);
+
+// A plugin is named after its set, with the marketplace prefix, so that its skills are
+// shown as zbase:<skill> and cannot be mistaken for another marketplace's "base".
+const pluginName = (set) => `${marketplace.pluginPrefix ?? ""}${set}`;
+
+// Every directory under skills/ is either a skill or a declared set.
+for (const entry of readdirSync(join(root, "skills"), { withFileTypes: true })) {
+  if (!entry.isDirectory() || existsSync(join(root, "skills", entry.name, "SKILL.md"))) continue;
+  if (!setNames.includes(entry.name)) problems.push(`skills/${entry.name} is not a skill and not a set in sets.json`);
 }
-for (const name of declared) {
-  if (!existsSync(join(root, "plugins", name, "skills"))) {
-    problems.push(`sources.yaml lists "${name}" but plugins/${name}/skills does not exist`);
-  }
+for (const set of setNames) {
+  if (skillsIn(set).length === 0) problems.push(`sets.json lists "${set}" but ${setDir(set)} holds no skills`);
 }
 
+const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const files = {
-  ".claude-plugin/marketplace.json": {
+  ".claude-plugin/marketplace.json": json({
     name: marketplace.name,
     description: marketplace.description,
     owner: marketplace.owner,
-    plugins: plugins.map((plugin) => ({
-      name: plugin.name,
-      source: `./plugins/${plugin.name}`,
-      description: plugin.description,
-      category: plugin.category,
+    plugins: setNames.map((set) => ({
+      name: pluginName(set),
+      source: `./${setDir(set)}`,
+      description: sets[set].description,
+      category: sets[set].category,
     })),
-  },
+  }),
 };
-for (const plugin of plugins) {
-  const base = { name: plugin.name, description: plugin.description, author: marketplace.owner };
-  files[`plugins/${plugin.name}/.claude-plugin/plugin.json`] = base;
-  files[`plugins/${plugin.name}/.codex-plugin/plugin.json`] = {
-    ...base,
-    skills: "./skills/",
-    interface: {
-      displayName: plugin.name,
-      shortDescription: plugin.description,
-      category: plugin.category,
-    },
+
+// The set directory is the plugin root, and its skills sit directly inside it. Each one
+// is listed, because Codex does not search the plugin root for skills.
+for (const set of setNames) {
+  const base = {
+    name: pluginName(set),
+    description: sets[set].description,
+    author: marketplace.owner,
+    skills: skillsIn(set).map((name) => `./${name}`),
   };
+  files[`${setDir(set)}/.claude-plugin/plugin.json`] = json(base);
+  files[`${setDir(set)}/.codex-plugin/plugin.json`] = json({
+    ...base,
+    interface: {
+      displayName: pluginName(set),
+      shortDescription: sets[set].description,
+      category: sets[set].category,
+    },
+  });
 }
 
-for (const [relativePath, value] of Object.entries(files)) {
-  files[relativePath] = `${JSON.stringify(value, null, 2)}\n`;
-}
-
-const licenseFile = (repo) => `licenses/${repo.replace("/", "-")}.txt`;
-const noticeRows = declaredImports(sources).map(
-  (entry) =>
-    `| \`${entry.dir}\` | [${entry.repo}](https://github.com/${entry.repo}) | ${entry.license} | [${licenseFile(entry.repo)}](${licenseFile(entry.repo)}) |`,
+const noticeRows = setNames.flatMap((set) =>
+  Object.entries(lockedSkills(set)).map(
+    ([name, entry]) =>
+      `| \`${setDir(set)}/${name}\` | [${entry.source}](https://github.com/${entry.source}) | \`${entry.commit.slice(0, 12)}\` | [${licenseFile(entry.source)}](${licenseFile(entry.source)}) |`,
+  ),
 );
 files["THIRD_PARTY_NOTICES.md"] = `# Third-party notices
 
-Generated from sources.yaml; do not edit. Skills copied from other repositories, with the
-license text of each source repository under licenses/.
+Generated from each set's skills-lock.json; do not edit. Skills copied from other
+repositories, with the license text of each source repository under licenses/.
 
-| Path | Source | License | License text |
+| Path | Source | Commit | License text |
 |---|---|---|---|
 ${noticeRows.join("\n")}
 `;

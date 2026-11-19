@@ -1,0 +1,10 @@
+{
+  "name": "zextra",
+  "description": "Skills installed one at a time, when a project needs them",
+  "author": {
+    "name": "Nemanja Zbiljić"
+  },
+  "skills": [
+    "./improve"
+  ]
+}

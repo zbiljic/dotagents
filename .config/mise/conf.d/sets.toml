@@ -1,0 +1,17 @@
+# Third-party skills are copied into skills/<set>/ and locked in its skills-lock.json.
+
+[tasks."sets:sync"]
+description = "Copy every locked skill in at its locked commit: sets:sync [set...]"
+run = "node scripts/vendor.mjs sync"
+
+[tasks."sets:check"]
+description = "Fail when a copied skill differs from its locked commit: sets:check [set...]"
+run = "node scripts/vendor.mjs check"
+
+[tasks."sets:update"]
+description = "Move locked skills to their latest upstream commit: sets:update [set...]"
+run = "node scripts/vendor.mjs update"
+
+[tasks."sets:add"]
+description = "Copy third-party skills into a set: sets:add <set> <owner/repo> <skill>..."
+run = "node scripts/vendor.mjs add"
