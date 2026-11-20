@@ -1,0 +1,4 @@
+interface:
+  display_name: "zpickup"
+  short_description: "Finish old branches, stashes and stalled work"
+  default_prompt: "Use $zpickup to find unfinished work here and complete it."

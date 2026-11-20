@@ -1,0 +1,4 @@
+interface:
+  display_name: "zreview"
+  short_description: "Two-stage review of a branch before merge"
+  default_prompt: "Use $zreview to get this branch reviewed."

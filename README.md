@@ -70,6 +70,7 @@ the same skills have no prefix: `/zcommit`.
 | Set | For |
 |---|---|
 | `base` | every machine and project |
+| `work` | taking work from a local branch through checks and review to `main` |
 | `extra` | picking from, one skill at a time |
 | `swift` | Swift, SwiftUI and macOS apps |
 
@@ -78,6 +79,18 @@ My own skills:
 | Skill | Set | What it does |
 |---|---|---|
 | `zcommit` | `base` | Commits the current changes with a short subject, and a body only when it adds something |
+| `zwork` | `work` | Takes one request or plan item to a reviewed local branch, then stops |
+| `zprove` | `work` | Gets evidence that a change works: locally, in CI, or deployed |
+| `zreview` | `work` | Reviews a branch with two reviewers in a Herdr tab: one loops, one does the final pass |
+| `zcouncil` | `work` | Asks models of different providers the same question and reports where they differ |
+| `zfold` | `work` | Folds review fixes into the commits they correct and regroups a long branch, keeping the final tree |
+| `zland` | `work` | Merges a reviewed branch into `main` when asked, with optional CI and deploy |
+| `zupervise` | `work` | Runs the plan queue: a fresh worker session per plan in a Herdr tab, landing and new plans when asked |
+| `zpickup` | `work` | Finds an old branch, stash or stalled item, decides if it is still worth it, and finishes it |
+
+The `work` skills call each other, so install the set as a whole. They read reviewer
+models, the plan store and similar choices from a `## Work` section in `AGENTS.md`; the
+`zwork` skill lists the lines.
 
 Copied skills:
 

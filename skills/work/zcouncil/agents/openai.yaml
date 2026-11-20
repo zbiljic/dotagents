@@ -1,0 +1,4 @@
+interface:
+  display_name: "zcouncil"
+  short_description: "Independent takes from different providers"
+  default_prompt: "Use $zcouncil to get independent opinions on this question."

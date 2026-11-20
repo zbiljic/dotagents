@@ -1,0 +1,147 @@
+---
+name: zwork
+description: Take one unit of work, which is a request, an issue or the next item from the project's plan store, from a local branch to ready to merge. Implements the change, proves it with local checks, gets it reviewed and reports. Use when asked to work on a task or a plan end to end, to work the next plan, or to keep going through the plans one by one. Never merges, deploys or opens a pull request.
+argument-hint: "[task | plan item | next | keep going]"
+---
+
+# zwork
+
+Carry one unit of work from its starting point to a reviewed local branch,
+then stop. Merging, pushing and deploying belong to the `zland` skill and
+happen only when the user asks for them.
+
+## Settings
+
+The skills of this set read a `## Work` section in the agent instructions
+(`AGENTS.md` or `CLAUDE.md`). A project's section wins over the global one,
+line by line, and a project's table replaces the global one. Every part is
+optional:
+
+```markdown
+## Work
+
+| Member | Agent | Model | Effort | Roles |
+|---|---|---|---|---|
+| Opus | claude | `claude-opus-5-5` | high | work, council |
+| Sol | codex | `gpt-6.2-sol` | high | first review, council |
+| Fable | claude | `claude-fable-5-2` | high | final review, council |
+
+- Plans: `improve`
+- Base: `main`, branches `feature/<slug>`
+- Nits: fix when small and inside the change
+- Review tabs: one per unit of work, closed on land
+- CI: push the branch only when asked
+- Deploy: none
+- Workers: 1
+- Decisions: council before asking, pass at 8/10
+```
+
+The table lists the models this set may start. `Agent` is the CLI that
+runs the model, and also its Herdr agent kind. `Roles` says where a member
+sits: `work` is the model expected to do the work, `first review` and
+`final review` are the two seats of `zreview`, and `council` is a seat in
+`zcouncil`. An optional `plan` role names the model that writes new plans
+for `zupervise`. A member can hold several roles.
+
+Without a line or a role, use the default its skill states. When a setting
+names something you cannot find, such as a model, a skill or a command, say
+so instead of substituting.
+
+## The unit of work
+
+A unit is one request or one plan item. Before changing anything, state the
+goal and what is out of scope in a sentence or two.
+
+For a plan item, `Plans:` names the skill that owns the plan store. The
+default is `improve`, which keeps plans in `plans/` with an index in
+`plans/README.md`. Whatever the store is:
+
+- Follow the owning skill's rules for reading and recording. Use the store
+  itself, and do not copy a plan into another store.
+- Take the item the user named. Otherwise take the first one that is ready:
+  not started, and every prerequisite finished.
+- Run its drift check. If the code no longer matches the plan, stop and say
+  so. Do not work from a stale plan.
+- Its scope list, done criteria and stop conditions are binding. Hitting a
+  stop condition ends the unit with a report.
+- Record it as in progress when you start. Record it as done when its done
+  criteria pass and review approves, together with the branch name. Say
+  that it is on a branch and not yet merged.
+- The branch name from `Base:` wins over one the plan suggests.
+
+## Where to work
+
+1. Fetch, then find the base branch: `Base:`, else `main`, else the remote's
+   default branch.
+2. Create `feature/<slug>` from the fresh base. Never commit to the base
+   branch.
+3. Use a worktree instead of the current checkout when the checkout is not
+   yours alone: it has uncommitted changes you did not make, or another
+   agent session is working in it. If you are already in a worktree made
+   for this unit, stay there. In Herdr, create it with `herdr worktree
+   create` (see the `herdr` skill). Elsewhere use `git worktree add`. A new
+   worktree has no installed dependencies or build output, so install them
+   before running checks.
+
+## Steps
+
+1. **Change.** Make the smallest change that reaches the goal. Fix the case
+   that happened, not every case that could. Prefer the fix that deletes or
+   narrows code. Commit on the branch as you go, with the `zcommit` skill
+   when it is installed. Review reads commits, not the working tree.
+2. **Prove.** Use the `zprove` skill. Run as much as possible locally.
+3. **Review.** Use the `zreview` skill on the branch.
+4. **Fold.** Once review approves, use the `zfold` skill, so that review
+   fixes sit in the commits they correct and the branch has no more
+   commits than the change has parts.
+5. **Report**, then stop.
+
+## Several plans
+
+When asked to keep going, start the next ready item after each report. Give
+each unit its own branch from the base. Stack a branch on the previous one
+only when its plan depends on work that is not merged yet, and say so.
+
+End the run when an item is blocked, a stop condition is hit, review ends
+without approval, or nothing is ready.
+
+This keeps every unit in one session and lands nothing. For a long run,
+for landing each unit, or for new plans when the queue is empty, the user
+starts the `zupervise` skill, which gives each unit a fresh session.
+
+## Before asking the user
+
+Stopping to ask is the last step, not the first. Work through this order:
+
+1. **Easy and cheap to undo.** Decide it yourself with a sensible default
+   and list the decision in the report.
+2. **A real choice between options.** Use the `zcouncil` skill to decide
+   it, as its "Deciding instead of asking" section says. This covers a
+   goal that can be read two ways, and a change you cannot prove the
+   direct way. If no other proof is found, finish the branch anyway and
+   report it as not verified. Such a branch is not landed without the
+   user.
+3. **Permission, or something only the user has.** Ask. No council can
+   stand in for the user here: deleting data, touching production,
+   changing anything outside the repository, or a credential.
+
+`Decisions:` in the Work settings sets the pass mark. `Decisions: ask me`
+turns step 2 off, and a real choice then goes straight to the user.
+
+When you do ask, use the harness's question tool, so the session shows
+that it is waiting. Put the whole context in the question, with the
+council's result when there was one. If there is no such tool or no answer
+comes, leave the branch as it is and start the report with the question.
+
+Being unattended adds no permission to push, merge or deploy.
+
+## Report
+
+- The problem, then the change, in a line or two. Not a list of files.
+- Branch, and worktree path if there is one.
+- Proof: what ran and the result.
+- Review: rounds, verdicts, and findings declined with the reason.
+- Decisions made for the user, by you or by a council, with its scores.
+- What is not verified.
+- What is left open: the review tab, the plan item's state.
+- The next step, usually `zland`.

@@ -12,6 +12,10 @@
       "description": "Skills for every machine and every project",
       "category": "Productivity"
     },
+    "work": {
+      "description": "Take work from a local branch through checks and review to main",
+      "category": "Coding"
+    },
     "swift": {
       "description": "Swift, SwiftUI and macOS app development",
       "category": "Coding"

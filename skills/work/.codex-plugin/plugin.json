@@ -1,0 +1,22 @@
+{
+  "name": "zwork",
+  "description": "Take work from a local branch through checks and review to main",
+  "author": {
+    "name": "Nemanja Zbiljić"
+  },
+  "skills": [
+    "./zcouncil",
+    "./zfold",
+    "./zland",
+    "./zpickup",
+    "./zprove",
+    "./zreview",
+    "./zupervise",
+    "./zwork"
+  ],
+  "interface": {
+    "displayName": "zwork",
+    "shortDescription": "Take work from a local branch through checks and review to main",
+    "category": "Coding"
+  }
+}

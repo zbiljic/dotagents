@@ -1,0 +1,4 @@
+interface:
+  display_name: "zwork"
+  short_description: "Take one unit of work to a reviewed local branch"
+  default_prompt: "Use $zwork to take this to a reviewed branch that is ready to merge."

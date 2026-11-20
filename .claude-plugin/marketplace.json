@@ -12,6 +12,12 @@
       "category": "Productivity"
     },
     {
+      "name": "zwork",
+      "source": "./skills/work",
+      "description": "Take work from a local branch through checks and review to main",
+      "category": "Coding"
+    },
+    {
       "name": "zswift",
       "source": "./skills/swift",
       "description": "Swift, SwiftUI and macOS app development",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "zprove"
+  short_description: "Get evidence that a change works"
+  default_prompt: "Use $zprove to show that this change works."

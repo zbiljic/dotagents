@@ -1,0 +1,4 @@
+interface:
+  display_name: "zland"
+  short_description: "Merge a reviewed branch, with optional CI and deploy"
+  default_prompt: "Use $zland to merge this reviewed branch into the base branch."

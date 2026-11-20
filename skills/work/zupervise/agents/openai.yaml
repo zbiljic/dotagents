@@ -1,0 +1,4 @@
+interface:
+  display_name: "zupervise"
+  short_description: "Run the plan queue with one worker session per plan"
+  default_prompt: "Use $zupervise to run the plans that are ready, one worker session each."
