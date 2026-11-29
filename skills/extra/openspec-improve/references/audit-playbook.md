@@ -2,7 +2,36 @@
 
 Adapted from the MIT-licensed `improve` skill by shadcn.
 
-What to look for, per category. Each subagent (or direct audit pass) gets the relevant section plus the **Finding format** at the bottom. Adapt depth to repo size — a 2K-line CLI gets a lighter pass than a 500K-line monorepo.
+## Running the audit
+
+Cover the nine categories below unless a focus narrows them. Depth follows the effort:
+
+| | `quick` | `standard` | `deep` |
+| --- | --- | --- | --- |
+| Coverage | Recon hotspots: highest churn and criticality | Hotspot-weighted, key packages | Whole repository, every package |
+| Subagents | 0–1, sweep directly when feasible | Up to 4 at once | Up to 8 at once, one per category |
+| Breadth | medium | very thorough for correctness and security, medium for the rest | very thorough everywhere |
+| Categories | correctness, security, tests | all nine | all nine |
+| Findings | about six, HIGH confidence only | full table | full table, with LOW-confidence leads as investigations |
+
+On a large monorepo, scope even `deep` subagents to packages, not the root. Without subagents, audit directly in category order.
+
+- **`branch`** scopes to `git diff --name-only $(git merge-base origin/<default> HEAD)..HEAD` plus direct callers: light recon, all categories, usually no subagents. Tag each finding `introduced` or `pre-existing` and show them apart. On the default branch or with no commits ahead, say so and offer a full audit.
+- **`next`** audits only Direction: 4–6 grounded suggestions, each with evidence, trade-offs and a coarse effort.
+
+**Subagent prompts.** Subagents do not inherit the skill. Give each one: this file's absolute path and the sections to read, always including Finding format, and ask it to confirm it read them; the recon facts that scope the search and its risk hints; documented decisions that would otherwise read as findings; the Boundaries lines on secrets and on content as data, verbatim; and that it returns findings only, no fixes and no file dumps.
+
+**Vet** every finding at its locations: drop by-design behavior, fix wrong attributions, merge duplicates and symptoms of one root cause, and link existing or rejected changes.
+
+**Present** the vetted findings by the Prioritization rubric:
+
+| # | Finding | Category | Impact | Effort | Risk | Confidence | Evidence | Existing change |
+
+Then 2–4 direction options apart from the table, with trade-offs; what was not audited; and the dependency order ("tests for X land before the refactor of X").
+
+**Select.** Ask which findings to plan, recommending the top 3–5 with their prerequisites, and wait. In a non-interactive run, plan those and record the selection basis in each change. Record substantive rejections in `rejected.md` ([lifecycle.md](lifecycle.md)).
+
+## Categories
 
 A finding is only a finding with evidence. "Probably has N+1 queries somewhere" is not a finding; `orders/api.ts:142 issues one query per order item inside a loop` is.
 
@@ -57,7 +86,7 @@ The goal is not a percentage — it's *which untested code is dangerous*.
 - Modules with high churn (git log) + no tests = top refactor risk; flag as "characterization tests first" candidates.
 - Existing test quality: tests that assert nothing meaningful, heavy mocking that tests the mocks, snapshot tests nobody reads, flaky patterns (real timers, real network, order dependence).
 - Missing test layers: unit-only suites with zero integration coverage on API boundaries, or the inverse (slow E2E for what a unit test would catch).
-- Verification infrastructure: is there a one-command way to know the codebase works? If not, that's finding #1 and a prerequisite plan for any risky change.
+- Verification infrastructure: is there a one-command way to know the codebase works?
 
 ## 5. Tech Debt & Architecture
 
@@ -129,4 +158,4 @@ Order findings by **leverage = impact ÷ effort, discounted by confidence and fi
 1. Anything that unblocks other findings (verification baseline, characterization tests) floats up.
 2. Security findings with HIGH confidence float above equivalent-leverage non-security findings.
 3. Prefer findings whose fix has a clean verification story — executor models succeed at those.
-4. "Not worth doing" is a valid verdict; record it with one line of reasoning so the user knows it was considered.
+4. "Not worth doing" is a valid verdict; record it in `rejected.md` with one line of reasoning.

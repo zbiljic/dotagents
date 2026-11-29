@@ -12,33 +12,28 @@ Three properties make a plan executable by such a model:
 3. **Hard boundaries and escape hatches.** An out-of-scope list, and STOP
    conditions instead of improvisation.
 
-The store's schema decides headings, file names and the spec delta format:
-read `openspec instructions <artifact> --change <name> --store <id>` before
-writing each artifact. This template decides content and detail, and wins
-where the two disagree. In particular, keep the separate Tests group,
-separate verification tasks, the Done criteria group and the Record, even
-though the schema's tasks instruction suggests folding tests into each group.
+## Writing a change
 
-| Improve plan section | Goes to |
-| --- | --- |
-| Title, Status block | `.openspec.yaml` (`goal`, `x-` keys) and proposal **Impact** |
-| Why this matters | proposal **Why** |
-| What will be true after | proposal **What Changes**, and spec deltas for behavior |
-| Executor instructions, drift check | top of design.md |
-| Current state, conventions, design constraints | design **Context** |
-| Commands you will need | design **Commands** |
-| Scope (in and out) | design **Goals / Non-Goals** |
-| Approach and alternatives | design **Decisions** |
-| STOP conditions | design **Risks / Trade-offs** and **STOP conditions** |
-| Maintenance notes | design **Maintenance notes** |
-| Steps with verification | tasks.md groups |
-| Test plan | tasks.md group **Tests** |
-| Done criteria | tasks.md group **Done criteria** |
-| Execution history | tasks.md **Record** |
+1. **Name** it for its outcome, kebab-case and starting with a verb:
+   `fix-stream-cancel-race`, `add-embedding-batch-limit`. It must be unique
+   among active and archived changes.
+2. **Create** it: `openspec new change <name> --store <id> --goal "<outcome>"`,
+   then add the `x-` keys below to its `.openspec.yaml`.
+3. **Write** proposal, specs, design and tasks, in that order. Before each,
+   read `openspec instructions <artifact> --change <name> --store <id>`: the
+   schema decides headings, file names and the spec delta format. This
+   template decides content and detail, and wins where the two disagree;
+   keep the separate Tests group, verification tasks, Done criteria and
+   Record even though the schema suggests folding tests into each group.
+4. **Order** the work: write prerequisites first and list them in
+   `x-depends-on`, with no cycle.
+5. **Validate** with `openspec validate <name> --store <id> --strict` until
+   clean, and check `openspec status --change <name> --store <id>` shows
+   every artifact done, or specs skipped under `skip_specs: true`.
+6. **Commit and push** as SKILL.md describes under The store.
 
-Fill every placeholder from your own reads. Omit only a section that is
-genuinely inapplicable, and say why in one line instead of deleting it
-silently.
+Fill every placeholder from your own reads. Omit only a section that is genuinely inapplicable, and say why in
+one line instead of deleting it silently.
 
 ---
 
@@ -238,7 +233,7 @@ Machine-checkable. ALL must hold:
 - [ ] 4.3 `grep -rn "<old pattern>" <path>` → no matches
 - [ ] 4.4 `git diff --name-only <base>...HEAD` lists only in-scope paths
 - [ ] 4.5 In the plans clone: `x-status: done`, `x-branch` set, a Record entry
-  with the proof, committed and pushed
+  with the proof; tick this last, in the same commit, then push
 
 ## Record
 
@@ -260,4 +255,3 @@ entry as a checkbox.
 - Would a reviewer reading only Why and Done criteria know what they approve?
 - No secret values anywhere: locations and credential types only.
 - `x-planned-at` is filled, and the drift check's paths match In scope.
-- `openspec validate <name> --store <id> --strict` passes.
