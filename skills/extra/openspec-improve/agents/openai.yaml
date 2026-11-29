@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenSpec Improve"
+  short_description: "Audit and manage implementation plans as OpenSpec changes"
+  default_prompt: "Use $openspec-improve to audit this repository and manage evidence-based implementation plans in its OpenSpec store."

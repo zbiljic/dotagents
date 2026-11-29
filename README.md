@@ -87,6 +87,7 @@ My own skills:
 | `zland` | `work` | Merges a reviewed branch into `main` when asked, with optional CI and deploy |
 | `zupervise` | `work` | Runs the plan queue: a fresh worker session per plan in a Herdr tab, landing and new plans when asked |
 | `zpickup` | `work` | Finds an old branch, stash or stalled item, decides if it is still worth it, and finishes it |
+| `openspec-improve` | `extra` | Audits a repository and writes `improve`-style plans as OpenSpec changes in the shared plans repository; the plan store for `work` |
 
 The `work` skills call each other, so install the set as a whole. They read reviewer
 models, the plan store and similar choices from a `## Work` section in `AGENTS.md`; the
