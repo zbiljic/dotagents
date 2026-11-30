@@ -40,9 +40,8 @@ modes are for the advisor.
 
 The plans repository holds one OpenSpec store per code repository, at
 `projects/<owner>/<repo>/`; its id, usually the repository name, is in
-`.openspec-store/store.yaml`. A SilverBullet server serves the repository
-in the browser and pulls it every few minutes, so people edit plans there
-too; its commits read like "Update …".
+`.openspec-store/store.yaml`. People edit plans there too; leave their
+changes alone.
 
 1. **Find.** Take `<owner>/<repo>` from the code repository's `origin`
    remote. In `openspec store list --json`, take the store whose root ends
@@ -68,11 +67,12 @@ too; its commits read like "Update …".
    fix-stream-cancel-race` for a state change. If the push is rejected, pull
    with rebase and push once more; otherwise report.
 
-**State.** `openspec list --json --store <id>` gives task counts. Its
-`status` counts ticks only: `complete` means every task is ticked and
-`in-progress` that some are not, even none ticked; it is unrelated to
-`x-status`. Read the `x-` keys
-from the files: `grep -H '^x-status:' <root>/openspec/changes/*/.openspec.yaml`.
+**State.** A change's state is the frontmatter of its proposal.md
+(`status`, `priority`, `depends-on`, …), where people read and edit it with
+the plan; `.openspec.yaml` keeps only OpenSpec's own keys. Read it with `grep -H '^status:'
+<root>/openspec/changes/*/proposal.md`. `openspec list --json --store <id>`
+gives task counts; its `status` counts ticks only: `complete` means every
+task is ticked and `in-progress` that some are not, even none ticked.
 Archiving renames a change to `<YYYY-MM-DD>-<name>`; compare names after
 that prefix.
 
@@ -134,7 +134,7 @@ current code: excerpts, baseline and uncommitted changes, callers, scope,
 prerequisites, whether the commands run, what the tests prove, and whether
 the done criteria prove the outcome. Explain the gaps, then tighten it in
 place, keeping its name, execution records and deliberate constraints;
-refresh `x-planned-at` only after re-reading the code. For a change written
+refresh `planned-at` only after re-reading the code. For a change written
 in this session, have a fresh read-only subagent review it, given the change
 and the repository but not this conversation; otherwise say the review was
 a self-check. Add a dated entry with the result under `## Record` in

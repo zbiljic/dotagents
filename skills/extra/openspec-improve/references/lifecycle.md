@@ -2,36 +2,36 @@
 
 The store's contract with the agents that execute and land changes.
 OpenSpec knows active and archived changes and counts ticked tasks; the rest
-lives in `.openspec.yaml` and in dated entries under `## Record` in
-tasks.md. Every state change is a write (The store, in SKILL.md).
+lives in the frontmatter of proposal.md and in dated entries under
+`## Record` in tasks.md. Every state change is a write (The store, in SKILL.md).
 
 ## States
 
 | State | In the store |
 | --- | --- |
-| Planned | Active change, `x-status: planned` |
-| Ready | Planned, no `x-needs-user`, and every change in `x-depends-on` archived |
-| In progress | `x-status: in-progress`, `x-branch`, `x-started: <date>`, Record entry |
-| Blocked | `x-status: blocked`, `x-blocked: <reason and next action>`, Record entry |
-| Done on a branch | Tasks ticked, `x-status: done`, `x-branch`, Record entry with the proof. Not archived. |
-| Done with doubts | As done, plus `x-unverified: <what is not proven>`. Not landed without the user. |
-| Landed | Base-branch commits in `x-commits`, Record entry, then archived |
+| Planned | Active change, `status: planned` |
+| Ready | Planned, no `needs-user`, and every change in `depends-on` archived |
+| In progress | `status: in-progress`, `branch`, `started: <date>`, Record entry |
+| Blocked | `status: blocked`, `blocked: <reason and next action>`, Record entry |
+| Done on a branch | Tasks ticked, `status: done`, `branch`, Record entry with the proof. Not archived. |
+| Done with doubts | As done, plus `unverified: <what is not proven>`. Not landed without the user. |
+| Landed | Base-branch commits in `commits`, Record entry, then archived |
 | Rejected | Change folder removed; an entry in `rejected.md` |
 
-- **Queue order:** ready changes by `x-priority` (P1 first), then
+- **Queue order:** ready changes by `priority` (P1 first), then
   `created`, then name.
-- **High risk:** `x-risk: HIGH`.
-- **Left for the user:** `x-needs-user: <the decision, credential or access
+- **High risk:** `risk: HIGH`.
+- **Left for the user:** `needs-user: <the decision, credential or access
   needed>`, also for a `direction` spike that ends in a product choice.
 - **Stacking:** a change whose prerequisites are done only on a branch is
   not ready. Stack it on the prerequisite's branch only when the operator
   asks, and record the stack in both Records.
-- **Commits:** while work is on a branch, `x-branch` is the reference,
+- **Commits:** while work is on a branch, `branch` is the reference,
   since folding and rebasing rewrite commits. At land, record the commits as
   they are on the base branch: the merge commit, or the landed commits after
   a fast-forward or rebase.
 - **New branch** for an in-progress change, such as when stalled work is
-  picked up again: update `x-branch` and add a Record entry saying why.
+  picked up again: update `branch` and add a Record entry saying why.
 - **Archive** only work merged into the base branch:
   `openspec archive <name> --store <id> -y`. It applies the spec deltas, or
   skips them under `skip_specs: true`. With `-y` it only warns about
@@ -54,20 +54,20 @@ code repository.
 3. **Check** it is still planned and its prerequisites are archived, then
    run the drift check at the top of its design.md. On drift, set it blocked
    and stop.
-4. **Start:** set `x-status: in-progress`, `x-branch` and `x-started`, add a
+4. **Start:** set `status: in-progress`, `branch` and `started`, add a
    Record entry, commit and push, all before changing code.
 5. **Work** through tasks.md in order. Tick a task (`- [x]`) once its
    verification passes. Commit and push the plans clone at least after each
-   task group, so progress shows in the browser.
-6. **Stop condition or failure:** set `x-status: blocked` with `x-blocked`,
+   task group, so others see the progress.
+6. **Stop condition or failure:** set `status: blocked` with `blocked`,
    add a Record entry with the commands and results, commit, push, report.
 7. **Done:** when the other done criteria pass and review approves, set
-   `x-status: done` (plus `x-unverified` for anything not proven), add a
+   `status: done` (plus `unverified` for anything not proven), add a
    Record entry with the proof and the branch, tick the last criterion, and
    commit and push them together. Landing
    archives it, not this step.
 8. **Land,** once the branch is merged into the base branch: record the
-   base-branch commits in `x-commits`, add a Record entry, archive,
+   base-branch commits in `commits`, add a Record entry, archive,
    validate, commit and push.
 
 ## Reconcile
@@ -83,10 +83,10 @@ and `rejected.md`. Check the code repository before changing any state:
 - **Blocked:** investigate the obstacle. If the approach still holds,
   refresh the change and set it back to planned. For a fundamentally
   different approach, write a new change, move the old one to `rejected.md`
-  as superseded by the new name, and update every `x-depends-on` naming it.
-- **In progress:** check `x-started` and the branch's latest commit. Flag
+  as superseded by the new name, and update every `depends-on` naming it.
+- **In progress:** check `started` and the branch's latest commit. Flag
   stale work; do not reset it only because it is old.
-- **Planned:** run the drift check from `x-planned-at`. Refresh the change
+- **Planned:** run the drift check from `planned-at`. Refresh the change
   after re-verifying the finding. If it was fixed independently, verify it,
   record how and archive it with that evidence; if the finding no longer
   holds, move it to `rejected.md`.

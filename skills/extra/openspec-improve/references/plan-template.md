@@ -18,7 +18,7 @@ Three properties make a plan executable by such a model:
    `fix-stream-cancel-race`, `add-embedding-batch-limit`. It must be unique
    among active and archived changes.
 2. **Create** it: `openspec new change <name> --store <id> --goal "<outcome>"`,
-   then add the `x-` keys below to its `.openspec.yaml`.
+   then put the frontmatter below at the top of its proposal.md.
 3. **Write** proposal, specs, design and tasks, in that order. Before each,
    read `openspec instructions <artifact> --change <name> --store <id>`: the
    schema decides headings, file names and the spec delta format. This
@@ -26,7 +26,7 @@ Three properties make a plan executable by such a model:
    keep the separate Tests group, verification tasks, Done criteria and
    Record even though the schema suggests folding tests into each group.
 4. **Order** the work: write prerequisites first and list them in
-   `x-depends-on`, with no cycle.
+   `depends-on`, with no cycle.
 5. **Validate** with `openspec validate <name> --store <id> --strict` until
    clean, and check `openspec status --change <name> --store <id>` shows
    every artifact done, or specs skipped under `skip_specs: true`.
@@ -37,37 +37,40 @@ one line instead of deleting it silently.
 
 ---
 
-## `.openspec.yaml`
+## `.openspec.yaml` and frontmatter
 
-`openspec new change` writes `schema`, `created` and `goal`. Add:
+`openspec new change` writes `schema`, `created` and `goal` to
+`.openspec.yaml`. Keep only OpenSpec's keys there; add `skip_specs: true`
+when no observable behavior changes. The plan's own state goes at the top
+of proposal.md as frontmatter:
 
 ```yaml
-goal: <one line: what is true after this change>
-skip_specs: true            # only when no observable behavior changes
-x-status: planned           # planned | in-progress | blocked | done
-x-priority: P2              # P1 | P2 | P3
-x-effort: S                 # S hours | M about a day | L several days
-x-risk: LOW                 # LOW | MED | HIGH, risk of the fix itself
-x-confidence: HIGH          # HIGH | MED | LOW
-x-category: bug             # bug | security | perf | tests | tech-debt |
-                            # migration | dx | docs | direction
-x-depends-on: []            # change names that must land first
-x-selection: user request   # user request | selected finding | default top 3-5
-x-needs-user: null         # or the decision, credential or access needed
-x-planned-at:
+---
+status: planned           # planned | in-progress | blocked | done
+priority: P2              # P1 | P2 | P3
+effort: S                 # S hours | M about a day | L several days
+risk: LOW                 # LOW | MED | HIGH, risk of the fix itself
+confidence: HIGH          # HIGH | MED | LOW
+category: bug             # bug | security | perf | tests | tech-debt |
+                          # migration | dx | docs | direction
+depends-on: []            # change names that must land first
+selection: user request   # user request | selected finding | default top 3-5
+needs-user: null          # or the decision, credential or access needed
+planned-at:
   commit: <full SHA of the code repository>
   date: <YYYY-MM-DD>
-  dirty: none               # or the uncommitted paths the excerpts reflect
+  dirty: none             # or the uncommitted paths the excerpts reflect
+---
 ```
 
-The executor and the lifecycle add `x-branch`, `x-started`, `x-blocked`,
-`x-unverified` and `x-commits` later. Never put a secret value in any of
+The executor and the lifecycle add `branch`, `started`, `blocked`,
+`unverified` and `commits` later. Never put a secret value in any of
 them.
 
 ## `proposal.md`
 
 ```markdown
-# Proposal
+# <the outcome, as in --goal: what is true after this change>
 
 ## Why
 
@@ -232,7 +235,7 @@ Machine-checkable. ALL must hold:
 - [ ] 4.2 `<test command>` → all pass, including the new tests
 - [ ] 4.3 `grep -rn "<old pattern>" <path>` → no matches
 - [ ] 4.4 `git diff --name-only <base>...HEAD` lists only in-scope paths
-- [ ] 4.5 In the plans clone: `x-status: done`, `x-branch` set, a Record entry
+- [ ] 4.5 In the plans clone: `status: done`, `branch` set, a Record entry
   with the proof; tick this last, in the same commit, then push
 
 ## Record
@@ -254,4 +257,4 @@ entry as a checkbox.
 - Are the STOP conditions about this plan's real risks?
 - Would a reviewer reading only Why and Done criteria know what they approve?
 - No secret values anywhere: locations and credential types only.
-- `x-planned-at` is filled, and the drift check's paths match In scope.
+- `planned-at` is filled, and the drift check's paths match In scope.
