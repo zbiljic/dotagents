@@ -13,7 +13,7 @@ members must come from different providers.
 ## Members
 
 The council is every member with the role `council` in the member table of
-the Work settings (see the `zwork` skill). Without a table, it is the two
+the Work settings (see the `zwork` skill). Without that role, it is the two
 reviewers of `zreview` and you.
 
 You hold the seat of the model you are running as, so do not start a second
