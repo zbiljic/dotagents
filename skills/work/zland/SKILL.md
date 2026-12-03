@@ -125,4 +125,5 @@ then the solution in a line or two, then the proof.
 ## Report
 
 The merge commit, the CI result, the deploy and its check when there was
-one, what was cleaned up, and what is not verified.
+one, what was cleaned up, and what is not verified. With `Chat:` (see the
+`zwork` skill), post it in the unit's thread too.

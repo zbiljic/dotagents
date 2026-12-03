@@ -33,6 +33,7 @@ optional:
 - CI: push the branch only when asked
 - Deploy: none
 - Workers: 1
+- Chat: none
 - Decisions: council before asking, pass at 8/10
 ```
 
@@ -43,6 +44,12 @@ sits: `work` is the model expected to do the work, `first review` and
 `zcouncil`. An optional `plan` role names the model that writes new plans
 for `zupervise`. A member can hold several roles.
 
+`Chat:` names the skill of a channel where the user follows each unit and
+answers its questions, and can say which channel. Each unit has one thread
+there, found by its branch name and started by whichever step finds none.
+Write under your agent's name and the unit's slug, such as `claude-<slug>`.
+Without the line, nothing is posted.
+
 Without a line or a role, use the default its skill states. When a setting
 names something you cannot find, such as a model, a skill or a command, say
 so instead of substituting.
@@ -50,7 +57,8 @@ so instead of substituting.
 ## The unit of work
 
 A unit is one request or one plan item. Before changing anything, state the
-goal and what is out of scope in a sentence or two.
+goal and what is out of scope in a sentence or two. With `Chat:`, this
+starts the unit's thread.
 
 For a plan item, `Plans:` names the skill that owns the plan store. The
 default is `improve`, which keeps plans in `plans/` with an index in
@@ -94,7 +102,7 @@ default is `improve`, which keeps plans in `plans/` with an index in
 4. **Fold.** Once review approves, use the `zfold` skill, so that review
    fixes sit in the commits they correct and the branch has no more
    commits than the change has parts.
-5. **Report**, then stop.
+5. **Report**, then stop. With `Chat:`, post it in the unit's thread too.
 
 ## Several plans
 
@@ -128,10 +136,13 @@ Stopping to ask is the last step, not the first. Work through this order:
 `Decisions:` in the Work settings sets the pass mark. `Decisions: ask me`
 turns step 2 off, and a real choice then goes straight to the user.
 
-When you do ask, use the harness's question tool, so the session shows
-that it is waiting. Put the whole context in the question, with the
-council's result when there was one. If there is no such tool or no answer
-comes, leave the branch as it is and start the report with the question.
+With `Chat:`, put the question in the unit's thread and wait there. A
+wait that times out is not an answer, so wait again. When the request says
+nobody is watching, wait only once. Without `Chat:`, use the harness's
+question tool, so the session shows that it is waiting. Put the whole
+context in the question, with the council's result when there was one. If
+there is no such tool or no answer comes, leave the branch as it is and
+start the report with the question.
 
 Being unattended adds no permission to push, merge or deploy.
 

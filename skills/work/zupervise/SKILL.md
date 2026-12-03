@@ -77,7 +77,9 @@ it has commits, no fixup commits are left.
   decision the user should see. Do not land it. Record it as a ready
   branch for the user and go on.
 - **Blocked.** Record the reason in the plan store, leave the tab open
-  and go on with the next item that does not depend on it.
+  and go on with the next item that does not depend on it. A question
+  left unanswered in the `Chat:` channel ends a worker this way: the user
+  answers there and tells the worker to go on.
 - **Waiting at a prompt.** A worker asks only for permission, for
   something only the user has, or after its council could not decide. So
   its question is for the user. Show a notification, leave the worker as
@@ -137,4 +139,5 @@ that is ready, or when the rounds from the request are used up.
 
 One line per unit: item, branch, state, merge commit. Then what was left
 for the user and why, which tabs are still open, the new plans that were
-written, and why the run stopped.
+written, and why the run stopped. With `Chat:`, post the report in the
+channel too.
