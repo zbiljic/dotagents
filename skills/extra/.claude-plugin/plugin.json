@@ -5,6 +5,7 @@
     "name": "Nemanja Zbiljić"
   },
   "skills": [
+    "./board",
     "./improve",
     "./openspec-improve"
   ]
