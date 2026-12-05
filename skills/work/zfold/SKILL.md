@@ -1,6 +1,6 @@
 ---
 name: zfold
-description: Tidy the commits of a branch before it lands, without changing its final tree. Folds review fixes into the commits they correct and regroups a long run of commits into fewer coherent ones, never into one big squash. Use after review approves a branch, when asked to fold, fix up or clean up commits, or before landing a branch that still has fixup commits.
+description: Tidy the commits of a branch before it lands, without changing its final tree. Folds review fixes into the commits they correct and regroups a long run of commits into fewer coherent ones, never into one big squash. Can also split a mixed commit or rebuild the branch from its final tree. Use after review approves a branch, when asked to fold, fix up, split, reorder or clean up commits, or before landing a branch that still has fixup commits.
 argument-hint: "[branch | fixups only]"
 ---
 
@@ -14,16 +14,26 @@ Only the commits change. The files at the tip stay exactly as they are.
 - After review approves, and before the branch is pushed or landed. Not
   while a review is open: reviewers compare rounds by commit.
 - Only commits that are not on the base branch yet.
-- The working tree is clean and no rebase is in progress.
+- Work in the checkout that has the branch (`git worktree list`). It is
+  clean, and no rebase, merge, cherry-pick or revert is in progress.
+- The range has no merge commits. Do not flatten one silently: choose a
+  range after it, or ask.
+
+Record the branch tip as `<tip>`, a SHA. `<start>` is
+`git merge-base <base> <tip>`. Use the remote base branch as `<base>`
+when it is ahead of the local one. Rebase onto `<start>`, never onto the base
+branch: that would pull in new base commits and change the tree.
 
 If the branch was pushed before, the rewrite stays local until the user
 asks to push. Then use `--force-with-lease`.
 
 ## Keep it safe
 
-1. Create a backup branch at the tip: `backup/<slug>-<short sha>`.
-2. Rewrite the branch in place.
-3. Compare `git rev-parse <backup>^{tree}` with `git rev-parse HEAD^{tree}`.
+1. Create a backup branch at the tip: `backup/<slug>-<short sha>`, where
+   `<slug>` is the branch name with `/` turned into `-`.
+2. Rewrite the branch. Pass `--no-update-refs` to every rebase, so the
+   backup and other branches stay where they are.
+3. Compare `git rev-parse <tip>^{tree}` with `git rev-parse HEAD^{tree}`.
    They must be equal. If they differ, reset the branch to the backup and
    report what went wrong.
 
@@ -33,12 +43,17 @@ the review again because of a fold.
 Keep authorship. Do not fold one author's commit into another author's
 unless the user asked for it.
 
+Other local branches built on these commits still point at the old ones
+afterwards. Find them with `git branch --contains <old>`, where `<old>` is
+`git rev-list --reverse HEAD..<tip> | head -1`. Leave out the backup, and
+name the rest in the report. If `<old>` is empty, nothing was rewritten.
+
 ## Fold fixes
 
 A fix belongs in the commit that introduced what it corrects.
 
 - **Marked fixes.** Commits made with `git commit --fixup=<sha>` fold with
-  `git rebase --autosquash <base>`.
+  `git rebase --autosquash <start>`.
 - **Unmarked fixes,** such as "fix typo" or "address review". Find the
   commit on the branch that introduced the lines each one changes, with
   `git blame <fix>^ -- <file>`. When all of a fix maps to one commit, fold
@@ -70,14 +85,16 @@ One commit is the right answer only when the change has no meaningful
 order inside it. Do not squash everything into one because it is easy.
 
 Each commit that remains should build. Check where that is cheap, with
-`git rebase --exec '<check>' <base>`. Write the messages by the `zcommit`
+`git rebase --exec '<check>' <start>`. Write the messages by the `zcommit`
 rules when that skill is installed.
 
-Splitting a mixed commit or moving hunks between commits is a bigger job.
-Use the `rewrite-git-history` skill for it when it is installed. Otherwise
-leave those commits alone and say so.
+## Split
+
+Splitting a mixed commit, moving hunks between commits, or rebuilding the
+branch from its final tree → [references/split.md](references/split.md).
 
 ## Report
 
 The commit list before and after, what was folded into what, what was left
-alone and why, the backup branch, and that the trees are identical.
+alone and why, the backup branch, branches left on the old commits, and
+that the trees are identical.

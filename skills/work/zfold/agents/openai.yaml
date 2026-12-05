@@ -1,4 +1,4 @@
 interface:
   display_name: "zfold"
-  short_description: "Fold fixes and regroup commits, same final tree"
+  short_description: "Fold, regroup or split commits, same final tree"
   default_prompt: "Use $zfold to fold the fix commits of this branch into the commits they correct."

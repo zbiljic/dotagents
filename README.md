@@ -83,7 +83,7 @@ My own skills:
 | `zprove` | `work` | Gets evidence that a change works: locally, in CI, or deployed |
 | `zreview` | `work` | Reviews a branch with two reviewers in a Herdr tab: one loops, one does the final pass |
 | `zcouncil` | `work` | Asks models of different providers the same question and reports where they differ |
-| `zfold` | `work` | Folds review fixes into the commits they correct and regroups a long branch, keeping the final tree |
+| `zfold` | `work` | Folds review fixes into the commits they correct, regroups or splits commits, keeping the final tree |
 | `zland` | `work` | Merges a reviewed branch into `main` when asked, with optional CI and deploy |
 | `zupervise` | `work` | Runs the plan queue: a fresh worker session per plan in a Herdr tab, landing and new plans when asked |
 | `zpickup` | `work` | Finds an old branch, stash or stalled item, decides if it is still worth it, and finishes it |
