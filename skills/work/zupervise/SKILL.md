@@ -71,7 +71,7 @@ While a worker runs, do not touch its checkout.
 Read its report, then check it against the repository: the branch exists,
 it has commits, no fixup commits are left.
 
-- **Ready.** Both reviewers approved, the change is proven and nothing is
+- **Ready.** Review approved, the change is proven and nothing is
   unverified. Go on to landing, or record it as a ready branch.
 - **Ready with doubts.** The report lists something unverified, or a
   decision the user should see. Do not land it. Record it as a ready

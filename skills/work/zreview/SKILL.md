@@ -9,6 +9,10 @@ argument-hint: "[branch | tidy]"
 Two reviewers, one after the other. The first one takes the rounds of
 back and forth. The final one reads a diff that has already settled.
 
+A diff of a few lines that no program runs and no agent follows, such as
+prose in a document, a typo or an ignore entry, needs no reviewer. Read it
+yourself and report it as approved without reviewers.
+
 ## Reviewers
 
 Read the member table in the Work settings (see the `zwork` skill). The
@@ -145,8 +149,8 @@ first reviewer.
 
 ## Result
 
-Approved means both reviewers approve the current head, no blocker or
-should is open, and you have no concern of your own.
+Approved means both reviewers, where any were needed, approve the current
+head, no blocker or should is open, and you have no concern of your own.
 
 Report the approved commit, the rounds, the reviewers by the names they
 reported, what review changed, the diff size before and after, each
