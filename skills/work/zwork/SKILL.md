@@ -23,7 +23,7 @@ optional:
 | Member | Agent | Model | Effort | Roles |
 |---|---|---|---|---|
 | Opus | claude | `claude-opus-5-5` | high | work, council |
-| Sol | codex | `gpt-6.2-sol` | high | first review, council |
+| Astra | codex | `gpt-6.3-astra` | high | first review, council |
 | Fable | claude | `claude-fable-5-2` | high | final review, council |
 
 - Plans: `improve`
