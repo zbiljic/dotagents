@@ -1,50 +1,53 @@
 ---
 name: zcommit
-description: Commit the current changes with a short message. The subject aims for 50 characters, a body is added only when it tells the reader something the diff cannot, and body lines wrap at 72. Use when asked to commit or to write a commit message, especially in a session where the changes are already known.
+description: Use whenever creating a Git commit or drafting a commit message, whether requested directly or as part of a larger task. Group changes by intent and default to a short subject alone.
 ---
 
 # zcommit
 
-Commit the work with a message that can be read at a glance. You already write
-good commit messages; this skill only holds the lengths and keeps the body
-honest.
-
 ## What to commit
 
-- If you made or reviewed the changes in this session, do not read the diff
-  again. Run `git status --short` to see what is staged. Otherwise read
-  `git diff --cached`, or `git diff` when nothing is staged.
-- Commit what is staged. If nothing is staged, stage the files that belong to
-  this work by name. Leave unrelated changes alone and mention them.
+- Run `git status --short`. If anything is staged, limit the work to that
+  selection. Otherwise consider only changes that belong to this task.
+  Leave unrelated changes alone and mention them.
+- If you already made or reviewed the changes this session, use that context.
+  Otherwise read `git diff --cached` for staged work or `git diff` and the
+  relevant untracked files for unstaged work.
+- Unless the user specifies the grouping, split changes a maintainer might
+  revert independently, even in the same file. Keep a change with its tests,
+  docs and generated files. Keep each commit buildable.
+- Stage one group at a time by path or hunk. Preserve partial staging.
+  If a split would disturb it, leave the index intact and suggest the split.
 
 ## Subject
 
-- Aim for 50 characters or fewer. This is a target, not a hard limit, but
-  never go past 72.
-- When it runs long, cut rather than squeeze: drop file names, articles and
-  detail that belongs in the body. Abbreviating words makes it worse.
-- Follow the repository's style, which `git log -8 --format=%s` shows. Without
-  a clear style, use Conventional Commits: `type(scope): description`.
-- Imperative mood, lowercase description, no trailing period.
-- Name the change, not the activity: `fix(auth): refresh token before expiry`,
-  not `fix(auth): fix token bug`.
+- Name the outcome. If the body has to explain what changed, rewrite the
+  subject or reconsider the split.
+- Follow `git log -8 --format=%s`. Without a clear style, use Conventional
+  Commits, e.g. `fix(auth): refresh token before expiry`.
+- Use the imperative, a lowercase description and no trailing period.
+- Aim for 50 characters. Cut incidental detail. Avoid abbreviations.
+  Never exceed 72.
+- Omit versions and digests throughout unless they identify the change
+  (a release or upgrade) or explain a compatibility constraint.
 
 ## Body
 
-Most commits do not need one. Leave it out when the subject says everything: a
-rename, a typo, a dependency bump, formatting, a small self-evident fix.
+Default to the subject alone. What would a future maintainer still need to
+know after reading the subject and diff, including comments? If nothing,
+stop there.
 
-Add a body when the reader needs something the diff cannot tell them: why the
-change was made, what behaves differently afterwards, a trade-off taken, or a
-breaking change and what to do about it.
+Keep only a known reason, trade-off, failure mode or required migration step
+that answers that question. One sentence often suffices. Skip feature lists,
+test walkthroughs and local Git housekeeping.
 
-- Put one blank line between the subject and the body.
-- Wrap every line at 72 characters. Only a URL, a command or a trailer that
-  cannot be broken may run longer.
-- Explain why, in a few sentences or short bullets. Do not list the files or
-  retell the diff, and do not use headings.
+Leave a blank line after the subject. Use short prose or bullets without
+headings. Wrap at 72 characters except for unbreakable URLs, commands or
+trailers.
 
 ## Commit and check
+
+For each group, use `git commit -m 'subject'` or, when a body earns its place,
 
 ```sh
 git commit -F - <<'EOF'
@@ -53,12 +56,16 @@ fix(auth): refresh token before expiry
 Requests made in the last seconds of a token's life failed with 401
 because the refresh ran only after the server rejected the token.
 EOF
+```
+
+Check each commit before moving on.
+
+```sh
 git log -1 --format=%B | awk 'length > (NR == 1 ? 50 : 72) { printf "line %d: %d characters\n", NR, length }'
 ```
 
-The check prints nothing when the lengths are fine. If it prints a body line,
-rewrap it. If it prints the subject, shorten it when that loses no meaning and
-keep it otherwise. Fix the message of the commit you just made with
-`git commit --amend -F -` and run the check again.
+Shorten flagged subjects when meaning survives and rewrap long body lines.
+Correct only the commit you just made with `git commit --amend -F -`, then
+check again.
 
-Do not use `--no-verify`, and do not push unless asked.
+Never use `--no-verify`. Push only when asked.
