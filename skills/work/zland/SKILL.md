@@ -50,10 +50,10 @@ done yet is a step to take, not a reason to stop:
    after approval.
 3. **Folded.** No fixup commits are left on the branch. Run the `zfold`
    skill if there are.
-4. **Up to date.** Fetch. If the base moved, rebase onto it. After a rebase
-   with conflicts, or when the new base commits touch the same files, run
-   the checks again and have the conflict resolution reviewed when it
-   changed behavior.
+4. **Up to date.** Fetch. If the base moved, rebase onto it. Rerun
+   relevant `zprove` checks on the rebased head even if the rebase was
+   clean and touched different files. Use `git range-diff` and repeat
+   review and folding only for changed patches.
 5. **CI,** when the project has it and the user or the `CI:` setting wants
    it. Look at what triggers CI. If it runs only for pull requests, say so
    and do not open one to get a run. Otherwise push the branch and wait

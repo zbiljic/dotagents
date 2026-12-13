@@ -165,7 +165,9 @@ changes, declined findings with reasons and the open tab when applicable.
 
 ## Changes after approval
 
-Approval stands after a fold with an identical tree.
+Approval stands after a fold with an identical tree or a rebase where
+`git range-diff` shows unchanged patches. Still rerun checks after
+rebasing onto new work.
 
 If the changes warrant deeper review, review the whole branch at that
 depth. Otherwise send only the changes to the last reviewer or check

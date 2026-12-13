@@ -1,6 +1,6 @@
 ---
 name: zprove
-description: Use when asked to reproduce a bug, prove a fix works or verify a change. Also use before fixing a bug, when finishing a change, and when checking CI or a deployed version. Report observed results and what remains unverified.
+description: Use when asked to reproduce a bug, prove a fix works or verify a change. Also use before fixing a bug, when finishing a change, after rebasing onto new work and when checking CI or a deployed version. Report observed results and what remains unverified.
 argument-hint: "[local | ci | deployed]"
 ---
 
