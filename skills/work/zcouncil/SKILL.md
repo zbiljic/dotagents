@@ -134,8 +134,8 @@ At most three rounds. Stop earlier when a round brings no new evidence.
 - **Passed.** Go on with the chosen option. Put the question, the options,
   the pick, the scores of each round and any dissent in the report, under
   the decisions made for the user, so that it can be undone. When the
-  decision shaped the change, also put the deciding reason in the commit
-  body and in the plan item, so that it is not argued again later.
+  decision shaped the change, record the reason in the plan item if one
+  exists. Let `zcommit` decide whether the reason merits a commit body.
 - **Not passed.** Now ask the user, with the harness's question tool. Put
   the options, the scores and the point the members could not settle in
   the question, with the leading option first.
