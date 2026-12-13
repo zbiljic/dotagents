@@ -70,8 +70,11 @@ Out of scope: <what this change leaves alone>
 Spec: <plan file or task, if there is one. Check its done criteria and scope.>
 Checks run: <commands and results>
 Read: git diff <base> HEAD, git log <base>..HEAD, and the code around it.
-Look for: bugs, broken callers, a mismatch with the intent, and code the
-intent does not need. Skip style unless it hides a bug.
+Look for bugs, broken callers, missed intent and unnecessary code.
+Skip style unless it hides a bug. For changed behavior, trace a real
+consumer beyond the diff. Try a counterexample to the assumption that
+keeps it working, such as old data read with a new default. Cite the
+observed result or identify the untested inference. Stay read-only.
 Weigh impact and likelihood:
   blocker  broken intended case or credible serious harm, even rare data loss
   should   other material regression or likely bug in scope
