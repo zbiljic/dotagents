@@ -94,9 +94,8 @@ when the user asked you to push.
 
 ## Finish
 
-Continue with the `zwork` skill from its change step: finish the goal,
-`zprove`, `zreview`, report. Tell the reviewer that the branch holds
-inherited work, so the whole diff gets read.
+Continue with the steps in `zwork`, including reproduction before a bug
+fix. Include the inherited work in the review.
 
 Add to the report: what you inherited, the verdict with its evidence, and
 the backup ref.

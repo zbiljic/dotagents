@@ -13,8 +13,12 @@ report, until you run it again.
 
 ## Pick the most direct proof
 
-- **A bug.** Reproduce the failure first. Apply the fix. Run the same
-  reproduction and watch it pass.
+- **A bug.** Before editing, capture the failing input, command and result.
+  After the fix, rerun the same case and check the expected behavior.
+  If already fixed, try the case in a temporary worktree at the pre-fix
+  revision. Even on failure, clean up with `git worktree remove <path>`.
+  Keep it if it holds work to preserve. Never force removal. Report any
+  retained path or missing evidence.
 - **The project's checks.** Find what CI runs in the CI config and the task
   runner, and run the same commands locally: typecheck, lint, tests. Start
   with what the change touches, then run the whole set when it is cheap.

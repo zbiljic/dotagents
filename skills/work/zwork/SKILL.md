@@ -93,15 +93,17 @@ default is `improve`, which keeps plans in `plans/` with an index in
 
 ## Steps
 
-1. **Change.** Make the smallest change that reaches the goal. Fix the case
+1. **Reproduce.** For a bug, use `zprove` before editing. Save the failing
+   case to rerun after the fix.
+2. **Change.** Make the smallest change that reaches the goal. Fix the case
    that happened, not every case that could. Prefer the fix that deletes or
    narrows code. Commit on the branch as you go, with the `zcommit` skill
    when it is installed. Review reads commits, not the working tree.
-2. **Prove.** Use the `zprove` skill. Run as much as possible locally.
-3. **Review.** Use the `zreview` skill on the branch.
-4. **Fold.** After approval, use `zfold` to check commit boundaries and
+3. **Prove.** Use `zprove` to repeat the case and run local checks.
+4. **Review.** Use the `zreview` skill on the branch.
+5. **Fold.** After approval, use `zfold` to check commit boundaries and
    fold review fixes.
-5. **Report**, then stop. With `Chat:`, post it in the unit's thread too.
+6. **Report**, then stop. With `Chat:`, post it in the unit's thread too.
 
 ## Several plans
 
