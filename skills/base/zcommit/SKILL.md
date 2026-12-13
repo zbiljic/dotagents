@@ -7,19 +7,22 @@ description: Use whenever creating a Git commit or drafting a commit message, wh
 
 ## What to commit
 
-- Run `git status --short`. If anything is staged, limit the work to that
-  selection. Otherwise consider only changes that belong to this task.
-  Leave unrelated changes alone and mention them.
-- If you already made or reviewed the changes this session, use that context.
-  Otherwise read `git diff --cached` for staged work or `git diff` and the
-  relevant untracked files for unstaged work.
+- Run `git status --short`. Follow the user's explicit scope. Otherwise
+  include the changes you made or reviewed for this task, staged or
+  unstaged. Without task context, use the staged selection if present.
+- Read unfamiliar changes with `git diff --cached`, `git diff` and the
+  relevant untracked files. Leave unrelated changes alone, including
+  staged ones, and mention them.
+- For a message only, draft it without staging or committing.
+- If asked to commit the entire index, commit it as is without path
+  arguments unless the user requests a split. For staged subsets or
+  splits, include only the selected staged hunks in each commit.
 - Unless the user specifies the grouping, split changes a maintainer might
   revert independently, even in the same file. Keep a change with its tests,
   docs and generated files. Keep each commit buildable.
-- Stage one group at a time by path or hunk. If splitting would disturb
-  partial staging, commit the selection as staged without path arguments
-  and suggest the split. If that would include unrelated work or violate
-  requested grouping, leave the index intact and explain why.
+- If scope is unclear or you cannot isolate a group without disturbing
+  partial staging, leave the index intact and ask. Otherwise stage each
+  group by path or hunk and verify what will be committed before committing.
 
 ## Subject
 
@@ -52,7 +55,8 @@ trailers.
 
 ## Commit and check
 
-For each group, use `git commit -m 'subject'` or, when a body earns its place,
+When the index contains exactly the group, use `git commit -m 'subject'`
+or, when a body earns its place,
 
 ```sh
 git commit -F - <<'EOF'
@@ -63,9 +67,15 @@ because the refresh ran only after the server rejected the token.
 EOF
 ```
 
-Check each commit before moving on.
+To leave other staged changes alone, use
+`git commit --only -m 'subject' -- <paths>` only when every working-tree
+change in those paths belongs in the commit. Include deletions and both
+sides of renames.
+
+Check the committed paths and message before moving on.
 
 ```sh
+git show --stat HEAD
 git log -1 --format=%B | awk '
   NR == 1 && /^(fixup|squash|amend)! / { next }
   length > (NR == 1 ? 50 : 72) { printf "line %d: %d characters\n", NR, length }
@@ -73,7 +83,7 @@ git log -1 --format=%B | awk '
 ```
 
 Shorten flagged subjects when meaning survives and rewrap long body lines.
-Correct only the commit you just made with `git commit --amend -F -`, then
+Correct only the commit you just made with `git commit --amend --only -F -`, then
 check again.
 
 Never use `--no-verify`. Push only when asked.
