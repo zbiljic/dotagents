@@ -1,0 +1,4 @@
+interface:
+  display_name: "zreflect"
+  short_description: "Find a practical way to prevent a repeat"
+  default_prompt: "Use $zreflect to identify what could prevent this from happening again."

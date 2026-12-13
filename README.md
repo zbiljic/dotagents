@@ -91,6 +91,7 @@ My own skills:
 | `zpickup` | `work` | Finds an old branch, stash or stalled item, decides if it is still worth it, and finishes it |
 | `board` | `extra` | Chats with the user on the team's Vercel Board: posts progress, asks and waits for answers |
 | `openspec-improve` | `extra` | Audits a repository and writes `improve`-style plans as OpenSpec changes in the shared plans repository; the plan store for `work` |
+| `zreflect` | `extra` | Recommends how to prevent a recurring mistake after a task or review |
 
 The `work` skills use native subagents or headless CLIs by default.
 Running inside Herdr no longer selects it automatically. To opt in,
