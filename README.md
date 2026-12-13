@@ -81,7 +81,7 @@ My own skills:
 | `zcommit` | `base` | Commits the current changes with a short subject, and a body only when it adds something |
 | `zwork` | `work` | Takes one request or plan item to a reviewed local branch, then stops |
 | `zprove` | `work` | Gets evidence that a change works: locally, in CI, or deployed |
-| `zreview` | `work` | Reviews a branch with two reviewers in a Herdr tab: one loops, one does the final pass |
+| `zreview` | `work` | Reviews a branch by risk, from self-review to two reviewers |
 | `zcouncil` | `work` | Asks models of different providers the same question and reports where they differ |
 | `zfold` | `work` | Folds review fixes into the commits they correct, regroups or splits commits, keeping the final tree |
 | `zland` | `work` | Merges a reviewed branch into `main` when asked, with optional CI and deploy |

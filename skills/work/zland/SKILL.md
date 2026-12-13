@@ -46,10 +46,8 @@ All of this holds for the current head of the branch. An item that is not
 done yet is a step to take, not a reason to stop:
 
 1. **Proof** covers every change in the diff (`zprove`).
-2. **Review** approved the content of this head (`zreview`). A fold
-   changes the commits and not the content, so it needs no new review. If
-   the content changed after the approval, send only that change to the
-   final reviewer first, as `zreview` describes.
+2. **Review** approved the current content. Follow `zreview` for changes
+   after approval.
 3. **Folded.** No fixup commits are left on the branch. Run the `zfold`
    skill if there are.
 4. **Up to date.** Fetch. If the base moved, rebase onto it. After a rebase

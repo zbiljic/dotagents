@@ -12,19 +12,21 @@ another review workflow.
 For a review alone, take one read-only pass per required reviewer and
 report the findings. Leave files, staging and commits untouched.
 
-Two reviewers, one after the other. The first one takes the rounds of
-back and forth. The final one reads a diff that has already settled.
+## Review depth
 
-A diff of a few lines that no program runs and no agent follows, such as
-prose in a document, a typo or an ignore entry, needs no reviewer. Read it
-yourself and report it as approved without reviewers.
+Read the whole branch diff. Honor a request for deeper review.
+
+- **Self-review** for a few trivial lines no program runs or agent follows,
+  such as a README typo. Check them yourself and report the verdict.
+- **First reviewer only** for small, low-risk changes that preserve
+  behavior, such as a local rename. Stop after stage 1 approves.
+- **Both reviewers** for behavior changes, architecture, elevated risk or
+  uncertainty. Escalate if a smaller review uncovers any of these.
 
 ## Reviewers
 
-Read the member table in the Work settings (see the `zwork` skill). The
-member with the role `first review` and the one with `final review` are the
-two reviewers. Each row gives the agent that runs the model, the model and
-the effort.
+Use the `first review` and `final review` roles in the Work settings
+(`zwork`). Start only the reviewers needed.
 
 Without those roles, the first reviewer is the strongest model you can
 start from a provider other than your own, and the final reviewer is the
@@ -52,9 +54,8 @@ In Herdr (`HERDR_ENV=1`), reviewers run in a tab of their own. Use the
 - Name the agents `first-<slug>` and `final-<slug>`. Agent names are
   lowercase, at most 32 characters, and unique among live agents, so
   shorten the slug when needed.
-- Start each reviewer with the model and effort from the settings, passed
-  as the agent's own arguments, and read-only when the agent has such a
-  mode. Start the final reviewer only when stage 2 begins.
+- Pass the configured model and effort to each agent. Use read-only mode
+  when available. Start the final reviewer only for stage 2 or a dispute.
 - A reviewer belongs to one unit. Never send a new unit to a reviewer that
   has read another one.
 - If a reviewer stops at an approval prompt, read the prompt. Approve a
@@ -85,10 +86,10 @@ Checks run: <commands and results>
 Read: git diff <base> HEAD, git log <base>..HEAD, and the code around it.
 Look for: bugs, broken callers, a mismatch with the intent, and code the
 intent does not need. Skip style unless it hides a bug.
-Severity:
-  blocker  the intended case is wrong
-  should   a real bug that callers will hit, inside the intent
-  nit      everything else
+Weigh impact and likelihood:
+  blocker  broken intended case or credible serious harm, even rare data loss
+  should   other material regression or likely bug in scope
+  nit      minor issue with little impact
 Reply:
 VERDICT: APPROVE | CHANGES | WRONG APPROACH
 F1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>
@@ -100,9 +101,7 @@ Keep the ids stable between rounds.
 At most three rounds. Round 1 covers the whole diff. Later rounds cover
 only changed code and open findings.
 
-Check every finding, and its severity, against the code yourself. A rare
-case, another code path or a small cost is a nit, whatever label it came
-with.
+Verify the path, likelihood and consequences of each finding yourself.
 For a standalone review, go straight to the next required reviewer or
 the result. Use the fix loop only when asked to fix issues or as part
 of `zwork` or `zland`.
@@ -158,20 +157,20 @@ first reviewer.
 
 ## Result
 
-Approved means both reviewers, where any were needed, approve the current
-head, no blocker or should is open, and you have no concern of your own.
+Approve only when every required reviewer has approved, no blocker or
+should is open, and you have no concern of your own.
 
-Report the approved commit, the rounds, the reviewers by the names they
-reported, what review changed, the diff size before and after, each
-declined finding with its reason, and the name of the tab left open.
+Report the commit, verdict and review depth. Include reviewers, rounds,
+changes, declined findings with reasons and the open tab when applicable.
 
 ## Changes after approval
 
-A change made after the approval, such as a CI fix or a late request, goes
-to the final reviewer only. Send it as `git diff <approved commit> HEAD`,
-not as the whole branch. That diff stays small after a `zfold` too, because
-a fold keeps the content of the approved commit. The approved commit is
-still reachable from the backup branch that `zfold` made.
+Approval stands after a fold with an identical tree.
+
+If the changes warrant deeper review, review the whole branch at that
+depth. Otherwise send only the changes to the last reviewer or check
+them yourself for self-review. Use `git range-diff` for rebases and
+`git diff <approved commit> HEAD` otherwise.
 
 ## Closing review tabs
 
