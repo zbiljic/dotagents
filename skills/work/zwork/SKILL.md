@@ -1,14 +1,13 @@
 ---
 name: zwork
-description: Use when asked to take a task or issue end to end, work on the next plan, or keep going through plans one by one in the same session. Also use when another workflow needs a task implemented, checked and reviewed.
+description: Use when asked to take a task or issue end to end, work on the next plan, or keep going through plans one by one in the same session. Also use when another workflow needs a task implemented, checked and reviewed. Report a reviewed branch or a verified result with nothing to land.
 argument-hint: "[task | plan item | next | keep going]"
 ---
 
 # zwork
 
-Carry one unit of work from its starting point to a reviewed local branch,
-then stop. Merging, pushing and deploying belong to the `zland` skill and
-happen only when the user asks for them.
+Finish one unit at a time. Pushing code, merging and deploying belong
+to `zland` and happen only when the user asks for them.
 
 ## Settings
 
@@ -64,17 +63,18 @@ For a plan item, `Plans:` names the skill that owns the plan store. The
 default is `improve`, which keeps plans in `plans/` with an index in
 `plans/README.md`. Whatever the store is:
 
-- Follow the owning skill's rules for reading and recording. Use the store
-  itself, and do not copy a plan into another store.
-- Take the item the user named. Otherwise take the first one that is ready:
-  not started, and every prerequisite finished.
-- Run its drift check. If the code no longer matches the plan, stop and say
-  so. Do not work from a stale plan.
+- Read and update plans only in the configured store. Follow its rules
+  for committing and pushing records in a separate plans repository,
+  subject to the user's limits. Never include code in a plan push.
+- Take the named item or the first ready item in the store's order.
+  Follow the store's prerequisite rules in either case.
+- If the base already meets the goal, verify it and follow the store's
+  reconciliation rules. Otherwise run the drift check and stop on drift.
 - Its scope list, done criteria and stop conditions are binding. Hitting a
   stop condition ends the unit with a report.
-- Record it as in progress when you start. Record it as done when its done
-  criteria pass and review approves, together with the branch name. Say
-  that it is on a branch and not yet merged.
+- Record it as in progress when you start. When its criteria pass, record
+  the approved branch as done but unmerged, or record why nothing needs
+  landing.
 - The branch name from `Base:` wins over one the plan suggests.
 
 ## Where to work
@@ -86,8 +86,10 @@ default is `improve`, which keeps plans in `plans/` with an index in
    collisions, someone else's changes, retained outputs or another active
    session. In Herdr use `herdr worktree create` (see `herdr`), elsewhere
    `git worktree add`.
-3. Start new branches as `feature/<slug>` from the fresh base. Never
-   commit to the base branch. Install missing dependencies before checks.
+3. Start new branches as `feature/<slug>` from the fresh base. Stack on
+   an unmerged prerequisite only when the user requests it and the plan
+   store allows it. Record the stack. Never commit to the base branch.
+   Install missing dependencies before checks.
 
 ## Worktree safety
 
@@ -99,30 +101,43 @@ paths against `git diff --name-only --no-renames HEAD <target>` and the
 paths touched by each commit to replay. Stop that operation in this
 checkout on any collision, including file/directory conflicts.
 
-After landing, remove only clean worktrees created for this unit. Keep
-worktrees still in use by another session or holding local deliverables,
-including ignored files. Run `git worktree remove <path>` from outside
-the worktree. Never force removal. Report any retained worktree and why.
+After landing or verifying **Nothing to land**, remove only clean
+worktrees created for this unit. Under `zupervise`, leave removal to the
+supervisor after the worker exits. Keep worktrees still in use by another
+session or holding local deliverables, including ignored files. Run
+`git worktree remove <path>` from outside the worktree. Never force
+removal. Report any retained worktree and why.
 
 ## Steps
 
 1. **Reproduce.** For a bug, use `zprove` before editing. Save the failing
    case to rerun after the fix.
-2. **Change.** Make the smallest change that reaches the goal. Fix the case
-   that happened, not every case that could. Prefer the fix that deletes or
-   narrows code. Commit on the branch as you go, with the `zcommit` skill
-   when it is installed. Review reads commits, not the working tree.
+2. **Change.** Make the smallest change that reaches the goal. Commit
+   repository changes, including reports meant for the repo, with
+   `zcommit` when installed. Keep local deliverables out of disposable
+   worktrees when the requested destination allows it.
 3. **Prove.** Use `zprove` to repeat the case and run local checks.
-4. **Review.** Use the `zreview` skill on the branch.
+4. **Review.** If nothing needs landing, skip to the report. Otherwise
+   use `zreview` on the committed changes.
 5. **Fold.** After approval, use `zfold` to check commit boundaries and
    fold review fixes.
 6. **Report**, then stop. With `Chat:`, post it in the unit's thread too.
 
+## Nothing to land
+
+Use this only when the base already meets the goal or the task calls
+solely for a report or file meant to stay uncommitted. Verify the result.
+Check `git status --short` and account for every task change. If a branch
+exists, confirm `git diff --quiet <base>...<branch>` exits 0.
+
+Record **Nothing to land** with the evidence and complete any required
+archive. Apply Worktree safety above before reporting success. Skip
+empty commits, branch review, folding and landing. Continue from the base.
+
 ## Several plans
 
-When asked to keep going, start the next ready item after each report. Give
-each unit its own branch from the base. Stack a branch on the previous one
-only when its plan depends on work that is not merged yet, and say so.
+When asked to keep going, start the next ready item after each report.
+Give each unit its own branch.
 
 End the run when an item is blocked, a stop condition is hit, review ends
 without approval, or nothing is ready.
@@ -145,7 +160,7 @@ Stopping to ask is the last step, not the first. Work through this order:
    user.
 3. **Permission, or something only the user has.** Ask. No council can
    stand in for the user here: deleting data, touching production,
-   changing anything outside the repository, or a credential.
+   writes outside the authorized repository and plan store, or a credential.
 
 `Decisions:` in the Work settings sets the pass mark. `Decisions: ask me`
 turns step 2 off, and a real choice then goes straight to the user.
@@ -162,11 +177,10 @@ Being unattended adds no permission to push, merge or deploy.
 
 ## Report
 
-- The problem, then the change, in a line or two. Not a list of files.
-- Branch, and worktree path if there is one.
-- Proof: what ran and the result.
-- Review: rounds, verdicts, and findings declined with the reason.
-- Decisions made for the user, by you or by a council, with its scores.
-- What is not verified.
-- What is left open: the review tab, the plan item's state.
-- The next step, usually `zland`.
+Lead with the outcome and branch if any. Give checks and results, review
+depth and verdict or why review was skipped. Always state what remains
+unverified or blocked, even if the answer is "nothing". Include the
+worktree, local output paths, plan state and open tab when relevant.
+
+Include decisions, council scores and declined findings with reasons when
+applicable. Omit routine steps.

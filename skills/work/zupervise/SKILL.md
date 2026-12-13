@@ -28,18 +28,19 @@ Read these from the user's request. Nothing here is assumed.
 
 `Plans:` in the Work settings names the skill that owns the plan store
 (see the `zwork` skill). Ask the store for what is ready: not started, and
-every prerequisite landed. Take items in the store's own order.
+every prerequisite satisfied under the store's rules. Take items in the
+store's own order.
 
 Leave these for the user and list them in the report:
 
 - An item that decides product direction.
 - An item its plan marks as high risk.
-- An item that needs a decision, a credential or anything outside the
-  repository.
+- An item that needs a decision, a credential or access beyond the
+  repository and its configured plan store.
 
 The plan store is the record of each item. Besides it, keep a ledger in a
 temporary file outside the repository, so that a long run survives a lost
-context: item, branch, tab, state, merge commit.
+context: item, branch, tab, state, merge commit and local output paths.
 
 ## One worker per unit
 
@@ -58,22 +59,31 @@ In Herdr (`HERDR_ENV=1`), use the `herdr` skill for the commands:
 
 ```
 Use the `zwork` skill on <item> from the <store> plan store. I am not
-watching. Work in <path> on branch feature/<slug>. Stop when the branch is
-ready to merge and end with the report of that skill.
+watching. Work in <path> on branch feature/<slug>. Report the reviewed
+branch or explain why there is nothing to land. Leave worktree removal
+to me.
 ```
 
 Outside Herdr, run each worker as a session without a terminal, such as
 `claude -p`, or as a subagent. Say that this is what you did.
 
-While a worker runs, do not touch its checkout.
+While a worker runs, do not touch its checkout. Pass retained output
+paths to later workers and landing prompts. Start the next worker in a
+separate checkout if the previous one holds a local deliverable.
 
 ## When a worker stops
 
-Read its report, then check it against the repository: the branch exists,
-it has commits, no fixup commits are left.
+Check the worker's evidence against the repository and plan. Missing
+verification is a reason to follow up with the worker.
 
-- **Ready.** Review approved, the change is proven and nothing is
-  unverified. Go on to landing, or record it as a ready branch.
+- **Nothing to land.** Check the evidence and any branch as in `zwork`.
+  Confirm completion in the store, including the archive for OpenSpec.
+  Have the worker finish any missing record. Count the unit as completed,
+  reset the blocked streak and take the next ready item even in a landing
+  run. Skip `zland` and preserve local outputs.
+- **Ready.** The branch has changes and no remaining fixups. The worker
+  confirms approval and full verification. Land if requested, otherwise
+  record the ready branch.
 - **Ready with doubts.** The report lists something unverified, or a
   decision the user should see. Do not land it. Record it as a ready
   branch for the user and go on.
@@ -88,6 +98,10 @@ it has commits, no fixup commits are left.
   prompt only for a read of the repository. Any other prompt waits for the
   user.
 
+After verifying **Nothing to land** or a successful landing, close the
+worker tab you started, if any. Once the worker exits, clean up the
+unit's worktrees as in `zwork` under Worktree safety.
+
 ## Landing
 
 One unit lands at a time. Send the second prompt to the same worker, which
@@ -98,9 +112,8 @@ Use the `zland` skill on this branch. This is the request to land it.
 <CI and deploy, as the user's request and the settings say.>
 ```
 
-Afterwards check the result yourself: the base branch holds the merge
-commit and the plan store shows the item as landed. Then close the
-worker's tab. `zland` has closed the review tab.
+If `zland` reports nothing to land, handle it as above. Otherwise confirm
+the base holds the merge and the store records it before cleanup.
 
 The next worker starts from the base branch as it is after this landing.
 
@@ -138,7 +151,6 @@ that is ready, or when the rounds from the request are used up.
 
 ## Report
 
-One line per unit: item, branch, state, merge commit. Then what was left
-for the user and why, which tabs are still open, the new plans that were
-written, and why the run stopped. With `Chat:`, post the report in the
-channel too.
+One line per unit with its state, branch and merge commit or output if any.
+List what remains for the user and why, open tabs, new plans and why the
+run stopped. With `Chat:`, post the report in the channel too.

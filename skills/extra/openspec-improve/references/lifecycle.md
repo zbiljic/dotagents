@@ -15,6 +15,7 @@ lives in the frontmatter of proposal.md and in dated entries under
 | Blocked | `status: blocked`, `blocked: <reason and next action>`, Record entry |
 | Done on a branch | Tasks ticked, `status: done`, `branch`, Record entry with the proof. Not archived. |
 | Done with doubts | As done, plus `unverified: <what is not proven>`. Not landed without the user. |
+| Nothing to land | `status: done`, Record entry with proof and any local output paths, then archived without a merge commit. |
 | Landed | Base-branch commits in `commits`, Record entry, then archived |
 | Rejected | Change folder removed; an entry in `rejected.md` |
 
@@ -32,7 +33,8 @@ lives in the frontmatter of proposal.md and in dated entries under
   a fast-forward or rebase.
 - **New branch** for an in-progress change, such as when stalled work is
   picked up again: update `branch` and add a Record entry saying why.
-- **Archive** only work merged into the base branch:
+- **Archive** work merged into the base branch or verified complete with
+  nothing to land:
   `openspec archive <name> --store <id> -y`. It applies the spec deltas, or
   skips them under `skip_specs: true`. With `-y` it only warns about
   unticked tasks: first confirm every task is ticked or the Record says why
@@ -51,9 +53,10 @@ code repository.
 1. **Find and pull** the store.
 2. **Pick** the change the user named, otherwise the first ready one in
    queue order.
-3. **Check** it is still planned and its prerequisites are archived, then
-   run the drift check at the top of its design.md. On drift, set it blocked
-   and stop.
+3. **Check** it is still planned and its prerequisites are archived, apart
+   from an explicitly requested stack as described above. If the goal is
+   already met on the base, reconcile it as below. Otherwise run the drift
+   check in design.md. On drift, set it blocked and stop.
 4. **Start:** set `status: in-progress`, `branch` and `started`, add a
    Record entry, commit and push, all before changing code.
 5. **Work** through tasks.md in order. Tick a task (`- [x]`) once its
@@ -61,11 +64,15 @@ code repository.
    task group, so others see the progress.
 6. **Stop condition or failure:** set `status: blocked` with `blocked`,
    add a Record entry with the commands and results, commit, push, report.
-7. **Done:** when the other done criteria pass and review approves, set
+7. **Done:** if the base already satisfies the goal or the only deliverable
+   is a verified report or file meant to stay uncommitted, record
+   **Nothing to land**. This also applies when a rebase leaves no changes
+   and the goal is verified on the new base. Tick completed tasks, archive,
+   validate, commit and push the plan update. Skip the landing step.
+   Otherwise, when the other done criteria pass and review approves, set
    `status: done` (plus `unverified` for anything not proven), add a
-   Record entry with the proof and the branch, tick the last criterion, and
-   commit and push them together. Landing
-   archives it, not this step.
+   Record entry with the proof and the branch, tick the last criterion,
+   commit and push them together. Archive at landing.
 8. **Land,** once the branch is merged into the base branch: record the
    base-branch commits in `commits`, add a Record entry, archive,
    validate, commit and push.

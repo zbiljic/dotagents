@@ -79,7 +79,7 @@ My own skills:
 | Skill | Set | What it does |
 |---|---|---|
 | `zcommit` | `base` | Commits the current changes with a short subject, and a body only when it adds something |
-| `zwork` | `work` | Takes one request or plan item to a reviewed local branch, then stops |
+| `zwork` | `work` | Finishes a request or plan item with a reviewed branch or a verified result that needs no merge |
 | `zprove` | `work` | Gets evidence that a change works: locally, in CI, or deployed |
 | `zreview` | `work` | Reviews a branch by risk, from self-review to two reviewers |
 | `zcouncil` | `work` | Asks models of different providers the same question and reports where they differ |

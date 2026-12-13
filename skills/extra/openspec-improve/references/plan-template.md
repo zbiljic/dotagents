@@ -180,7 +180,8 @@ the advisor ran something it did not.>
 
 - Branch: <from the repository's convention; the operator's own settings win>
 - Commits: <style seen in `git log`, with one real example>
-- Do not push or open a pull request unless the operator asks.
+- Push code or open a pull request only when the operator asks. Record
+  progress separately in the plans clone as described above.
 
 ## Risks / Trade-offs
 

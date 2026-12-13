@@ -14,6 +14,10 @@ not use this skill. Finishing the work is not such a request.
 The user names a branch, a plan item or a task. With nothing named, it is
 the current branch.
 
+For a verified **Nothing to land** result, finish any pending plan
+record and archive. Follow only the review tab and worktree steps in
+Clean up. Skip code push, merge, deployment and branch deletion.
+
 A request to land is a request for the whole way there. Whatever the unit
 still lacks, do it now and then go on. Do not stop to ask whether to
 start:
@@ -53,8 +57,10 @@ done yet is a step to take, not a reason to stop:
 4. **Up to date.** Fetch. If the base moved, check for local file
    collisions as in `zwork` under Worktree safety before rebasing onto it
    with `--no-update-refs`. Rerun relevant `zprove` checks on the rebased head
-   even if the rebase was clean and touched different files. Use
-   `git range-diff` and repeat review and folding only for changed patches.
+   even if the rebase was clean and touched different files. If no diff
+   remains, verify the goal on the new base before reporting **Nothing
+   to land**. Otherwise use `git range-diff` and repeat review and folding
+   only for changed patches.
 5. **CI,** when the project has it and the user or the `CI:` setting wants
    it. Look at what triggers CI. If it runs only for pull requests, say so
    and do not open one to get a run. Otherwise push the branch and wait
