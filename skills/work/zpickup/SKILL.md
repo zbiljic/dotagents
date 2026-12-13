@@ -1,6 +1,6 @@
 ---
 name: zpickup
-description: Use when asked to pick up, resume, finish or revive old work, list what is unfinished, or decide whether a change is still worth finishing. Covers old branches, stashes, worktrees, uncommitted changes and stalled plan items.
+description: Use when asked to pick up, resume, finish or revive old work, list what is unfinished, or decide whether a change is still worth finishing. Covers old branches, stashes, worktrees, uncommitted changes and stalled plan items. For inventory or assessment alone, leave the work untouched.
 argument-hint: "[branch | stash | path | plan item]"
 ---
 
@@ -15,15 +15,14 @@ What the user wrote after the skill name says what to pick up:
 
 - **A branch, a stash such as `stash@{2}`, a worktree path or a plan
   item.** Take that one.
-- **A file, directory or package.** Find the unfinished work that touches
-  it: `git diff --stat <base>...<branch> -- <path>` for each unmerged
-  branch, `git stash show --stat` for each stash, and `git status` in each
-  worktree. One match is the work. List several for the user to choose.
+- **A file, directory or package.** Check each unmerged branch with
+  `git diff --stat <base>...<branch> -- <path>`, each stash with
+  `git stash show --stat --include-untracked <stash>` and each worktree
+  with `git status`. If several match, list them for the user to choose.
 - **A description,** such as "the retry change from last month". Match it
   against branch names, commit subjects and stash messages.
 
-With nothing named, list what is unfinished, one line each, and ask which
-one to take:
+With nothing named, list unfinished work, one line each:
 
 - `git branch --no-merged <base>` with the last commit date and how far
   each branch is ahead and behind.
@@ -31,19 +30,8 @@ one to take:
 - `git worktree list`.
 - Items the plan store shows as in progress (see the `zwork` skill).
 
-## Keep the original
-
-Before changing anything:
-
-- Record the tip commit. For a branch, create `backup/<name>` at it.
-- For a stash, record `git rev-parse stash@{n}`, then turn it into a
-  branch with `git stash branch feature/<slug> stash@{n}` and commit the
-  result as it is.
-- Uncommitted changes in a checkout may belong to a session that is still
-  running. Check for one, and ask before taking them.
-
-Keep the original authorship. Add your commits on top of the inherited
-ones. Do not squash someone else's commits into yours.
+Stop after an inventory. If asked to resume without a target, ask which
+item.
 
 ## What it was for
 
@@ -77,6 +65,18 @@ spent is not a reason to keep work alive.
 When the verdict is a close call, or a rewrite would change the goal, do
 not stop to ask at once. Decide it with the `zcouncil` skill first, as
 "Before asking the user" in the `zwork` skill says.
+
+## Keep the original
+
+For assessment alone, stop at the verdict. Before resuming:
+
+- For a branch, record the tip and create `backup/<name>` at it.
+- For a stash, record `git rev-parse stash@{n}`, then turn it into a
+  branch with `git stash branch feature/<slug> stash@{n}` and commit the
+  result as it is.
+- Check for an active session and ask before taking uncommitted work.
+
+Preserve authorship. Add your commits on top of the inherited ones.
 
 ## Rebase
 
