@@ -27,6 +27,13 @@ branch: that would pull in new base commits and change the tree.
 If the branch was pushed before, the rewrite stays local until the user
 asks to push. Then use `--force-with-lease`.
 
+## Before rewriting
+
+Read `git log --reverse --stat <start>..<tip>` and inspect unclear patches.
+Look for fixes, fragmented changes and mixed commits. In `fixups only`
+mode, skip regrouping and splitting. If no rewrite is needed, say so and
+stop before creating a backup or worktree.
+
 ## Keep it safe
 
 1. Create a backup branch at the tip: `backup/<slug>-<short sha>`, where
@@ -90,8 +97,8 @@ rules when that skill is installed.
 
 ## Split
 
-Splitting a mixed commit, moving hunks between commits, or rebuilding the
-branch from its final tree → [references/split.md](references/split.md).
+Split independent changes even in a single-commit branch. For splits,
+moving hunks or a rebuild, follow [references/split.md](references/split.md).
 
 ## Report
 

@@ -99,9 +99,8 @@ default is `improve`, which keeps plans in `plans/` with an index in
    when it is installed. Review reads commits, not the working tree.
 2. **Prove.** Use the `zprove` skill. Run as much as possible locally.
 3. **Review.** Use the `zreview` skill on the branch.
-4. **Fold.** Once review approves, use the `zfold` skill, so that review
-   fixes sit in the commits they correct and the branch has no more
-   commits than the change has parts.
+4. **Fold.** After approval, use `zfold` to check commit boundaries and
+   fold review fixes.
 5. **Report**, then stop. With `Chat:`, post it in the unit's thread too.
 
 ## Several plans
