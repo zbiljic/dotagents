@@ -1,10 +1,16 @@
 ---
 name: zreview
-description: Use when asked to review a branch or its commits, get a branch reviewed, run another review round or close stale review tabs. Also use before merge and when approved work changes.
+description: Use when asked to review a branch or its commits, get a branch reviewed, run another review round or close stale review tabs. Also use before merge and when approved work changes. A standalone review reports findings without edits.
 argument-hint: "[branch | tidy]"
 ---
 
 # zreview
+
+If you received a reviewer brief, answer it directly. Do not start
+another review workflow.
+
+For a review alone, take one read-only pass per required reviewer and
+report the findings. Leave files, staging and commits untouched.
 
 Two reviewers, one after the other. The first one takes the rounds of
 back and forth. The final one reads a diff that has already settled.
@@ -28,8 +34,8 @@ not put another model in its place without telling the user.
 
 ## Before the first round
 
-- The work is committed on its branch and its checks pass (`zprove`). Do not
-  send code that fails its own checks.
+- For merge readiness, confirm the work is committed and passes `zprove`.
+  For a read-only review, report missing or failing checks as such.
 - Find the base: `git merge-base HEAD <base branch>`. Use the same diff
   command in every round: `git diff <base> HEAD`.
 - Write the intent and what is out of scope in a sentence or two.
@@ -70,7 +76,7 @@ error or an empty reply is not an approval.
 ## Brief
 
 ```
-Review only. Do not edit, commit, push or start other agents.
+Review only. Do not edit, commit, push, start agents or run skill workflows.
 Repository: <absolute path>   Branch: <branch>   Base: <sha>
 Intent: <one or two sentences>
 Out of scope: <what this change leaves alone>
@@ -97,6 +103,9 @@ only changed code and open findings.
 Check every finding, and its severity, against the code yourself. A rare
 case, another code path or a small cost is a nit, whatever label it came
 with.
+For a standalone review, go straight to the next required reviewer or
+the result. Use the fix loop only when asked to fix issues or as part
+of `zwork` or `zland`.
 
 - **You agree.** Make the smallest fix. Prefer deleting or narrowing over a
   new helper, option or guard.
