@@ -144,7 +144,8 @@ handoff detail.
 - `<path>:<lines>` — <role and the symbol that matters>
 - <Short excerpts of the code as it is today, each with `file:line`, enough
   to confirm the executor is looking at the right thing.>
-- <Data flow, callers, root cause and the assumptions this plan rests on.>
+- <Data flow, callers and the observed baseline. Distinguish a suspected
+  cause from one the evidence establishes.>
 - <The repository convention to match, with a short excerpt of one exemplar
   and its path: "Errors use `cactus:` prefixes, see `agent.go:88-97`.">
 - <ADR, product or design constraints and vocabulary, quoted: the executor
@@ -194,7 +195,7 @@ Stop and report back if:
 - The code at the Context locations does not match the excerpts.
 - A verification fails twice after a reasonable fix attempt.
 - The fix needs an out-of-scope file.
-- <The specific assumption this plan rests on> turns out false.
+- <Observable result that would rule out the proposed approach.>
 
 ## Maintenance notes
 
@@ -243,6 +244,10 @@ Machine-checkable. ALL must hold:
 
 - <YYYY-MM-DD> planned at `<short SHA>`<, from audit finding N / at the user's request>.
 ```
+
+If the approach depends on an uncertain assumption, make the smallest
+check that could disprove it the first task, before edits. Give the
+expected result and tie the contrary result to a STOP condition.
 
 Order steps so the code builds between them: add the new path, switch
 callers, then remove the old path. OpenSpec counts every checkbox in
