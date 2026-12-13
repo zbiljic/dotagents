@@ -16,8 +16,10 @@ description: Use whenever creating a Git commit or drafting a commit message, wh
 - Unless the user specifies the grouping, split changes a maintainer might
   revert independently, even in the same file. Keep a change with its tests,
   docs and generated files. Keep each commit buildable.
-- Stage one group at a time by path or hunk. Preserve partial staging.
-  If a split would disturb it, leave the index intact and suggest the split.
+- Stage one group at a time by path or hunk. If splitting would disturb
+  partial staging, commit the selection as staged without path arguments
+  and suggest the split. If that would include unrelated work or violate
+  requested grouping, leave the index intact and explain why.
 
 ## Subject
 
