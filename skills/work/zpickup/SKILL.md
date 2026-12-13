@@ -1,6 +1,6 @@
 ---
 name: zpickup
-description: Pick up unfinished work in a project, such as an old branch, a stash, a worktree, uncommitted changes or a stalled plan item. Decides whether it is still worth finishing, brings it onto the latest base branch and completes it. Use when asked to pick up, resume, finish or revive old work, or to list what is lying around unfinished.
+description: Use when asked to pick up, resume, finish or revive old work, list what is unfinished, or decide whether a change is still worth finishing. Covers old branches, stashes, worktrees, uncommitted changes and stalled plan items.
 argument-hint: "[branch | stash | path | plan item]"
 ---
 

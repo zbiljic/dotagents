@@ -1,6 +1,6 @@
 ---
 name: zland
-description: Land a unit of work on the base branch. Takes a branch, or a plan item or task that is not finished yet and is then worked, proven and reviewed first. Optionally pushes for CI, merges into the base branch, deploys and checks the deployed version when the settings include it, then cleans up. Use only when the user explicitly asks to land, merge to main, ship or deploy the work. Never opens a pull request unless asked.
+description: Use for explicit user requests to land, merge to main or another base branch, ship or deploy. Covers branches, tasks and plan items at any stage. Open a pull request only when asked.
 argument-hint: "[branch | plan item] [ci] [deploy | no deploy]"
 ---
 

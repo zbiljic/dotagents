@@ -1,6 +1,6 @@
 ---
 name: zprove
-description: Get evidence that a change works before calling it done. Reproduces the problem, re-runs it after the fix and runs the project's own checks locally, then says what stays unverified. Use when finishing a change, when asked to prove or verify one, and again for a CI run or a deployed version.
+description: Use when asked to reproduce a bug, prove a fix works or verify a change. Also use before fixing a bug, when finishing a change, and when checking CI or a deployed version. Report observed results and what remains unverified.
 argument-hint: "[local | ci | deployed]"
 ---
 

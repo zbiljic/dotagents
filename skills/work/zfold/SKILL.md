@@ -1,6 +1,6 @@
 ---
 name: zfold
-description: Tidy the commits of a branch before it lands, without changing its final tree. Folds review fixes into the commits they correct and regroups a long run of commits into fewer coherent ones, never into one big squash. Can also split a mixed commit or rebuild the branch from its final tree. Use after review approves a branch, when asked to fold, fix up, split, reorder or clean up commits, or before landing a branch that still has fixup commits.
+description: Use when asked to clean up commit history, fold in fixes, split a mixed commit, regroup or reorder commits, or rebuild a branch from its final tree. Also use after review approves a branch and before landing if fixup commits remain. Preserve the final tree.
 argument-hint: "[branch | fixups only]"
 ---
 

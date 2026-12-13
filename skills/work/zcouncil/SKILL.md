@@ -1,6 +1,6 @@
 ---
 name: zcouncil
-description: Get independent takes on one question, such as a plan, a design, a diagnosis or whether an approach is right, from models of different providers. They work in parallel and read-only, and the result says where they agree and where they differ. It can also decide a choice that would otherwise stop the work to ask the user, with scores out of 10 and a pass mark. Use when the user says "council" or asks for several opinions, from `zreview` when a review stalls on the approach, and before stopping to ask the user to choose between options.
+description: Use when the user says "council", asks for several opinions or wants a second opinion on a plan, design, diagnosis or approach. Also use when zreview stalls on the approach or before asking the user to choose between options the evidence can settle. Compare independent answers from different providers. Permissions and personal preferences stay with the user.
 argument-hint: "<question>"
 ---
 

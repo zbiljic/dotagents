@@ -1,6 +1,6 @@
 ---
 name: zupervise
-description: Run the project's plans one after another without doing the work yourself. Starts a fresh worker session for each plan item in its own Herdr tab, has it use `zwork`, lands the result when the user asked for landing, and can ask for new plans when the queue is empty. Use when asked to supervise, to run or land all the plans, or to keep the plan queue going unattended.
+description: Use when asked to supervise workers, run or land all the plans, or keep the plan queue going unattended. Start a fresh worker session for each plan item. Landing, deployment and generating new plans each require an explicit request.
 argument-hint: "[how many] [land] [replan N]"
 ---
 

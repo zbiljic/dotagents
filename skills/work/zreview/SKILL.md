@@ -1,6 +1,6 @@
 ---
 name: zreview
-description: Review the commits of a branch in two stages before it is merged. A first reviewer from another provider loops until it is satisfied, then a final reviewer does one pass on the settled diff. Reviewers run in a Herdr review tab that belongs to the unit of work. Use when work on a branch is done and needs review, when asked for a review round, or to close review tabs that are no longer needed.
+description: Use when asked to review a branch or its commits, get a branch reviewed, run another review round or close stale review tabs. Also use before merge and when approved work changes.
 argument-hint: "[branch | tidy]"
 ---
 

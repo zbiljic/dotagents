@@ -1,6 +1,6 @@
 ---
 name: zwork
-description: Take one unit of work, which is a request, an issue or the next item from the project's plan store, from a local branch to ready to merge. Implements the change, proves it with local checks, gets it reviewed and reports. Use when asked to work on a task or a plan end to end, to work the next plan, or to keep going through the plans one by one. Never merges, deploys or opens a pull request.
+description: Use when asked to take a task or issue end to end, work on the next plan, or keep going through plans one by one in the same session. Also use when another workflow needs a task implemented, checked and reviewed.
 argument-hint: "[task | plan item | next | keep going]"
 ---
 
