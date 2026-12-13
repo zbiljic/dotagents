@@ -4,4 +4,8 @@ run = "node scripts/vendor.mjs sync"
 
 [tasks.check]
 description = "Run every check"
-depends = ["sets:check", "manifests:check", "manifests:validate", "skills:list"]
+depends = ["sets:check", "manifests:check", "manifests:validate", "skills:list", "evals:check"]
+
+[tasks."evals:check"]
+description = "Check skill evaluation scoring and adapter failures offline"
+run = "node --test evals/check.test.mjs"

@@ -158,6 +158,8 @@ remove one, delete its folder and its entry in the set's `skills-lock.json`, the
 **Updates.** `mise run sets:update` rewrites the copies and the lock files. Review the
 diff before committing: a skill is instructions your agents will follow.
 
+For changes to workflow behavior, see the [skill evaluations](evals/README.md).
+
 ## How it works
 
 **Lock files.** Each set's `skills-lock.json` is the file `npx skills` itself writes. It
