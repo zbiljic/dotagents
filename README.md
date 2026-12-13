@@ -95,6 +95,12 @@ Running inside Herdr no longer selects it automatically. To opt in,
 install the `herdr` skill and add
 `- Sessions: herdr` under `## Work` in `AGENTS.md` or `CLAUDE.md`.
 
+For a custom session tool, point `Sessions:` at a local Markdown file
+that explains how to start, identify, prompt, wait for, resume and close
+sessions. For example, `- Sessions: ./docs/tmux-sessions.md` resolves
+relative to the file containing the setting. Absolute paths and paths
+like `~/.config/agents/sessions/wezterm.md` also work.
+
 The `work` skills call each other, so install the set as a whole. They read reviewer
 models, the plan store and similar choices from a `## Work` section in `AGENTS.md`; the
 `zwork` skill lists the lines.

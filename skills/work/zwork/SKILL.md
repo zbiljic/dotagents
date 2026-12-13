@@ -88,8 +88,8 @@ default is `improve`, which keeps plans in `plans/` with an index in
 2. Reuse this unit's worktree if it has one. Before switching branches,
    check for local file collisions as below. Use a separate worktree for
    collisions, someone else's changes, retained outputs or another active
-   session. Use `git worktree add` unless the selected session skill
-   provides its own worktree command.
+   session. Use `git worktree add` unless the selected session
+   instructions specify a worktree command.
 3. Start new branches as `feature/<slug>` from the fresh base. Stack on
    an unmerged prerequisite only when the user requests it and the plan
    store allows it. Record the stack. Never commit to the base branch.
