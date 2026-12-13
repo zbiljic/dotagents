@@ -1,0 +1,13 @@
+{
+  "name": "zweb",
+  "description": "Stress-test web layouts, refine interactions and review animations",
+  "author": {
+    "name": "Nemanja Zbiljić"
+  },
+  "skills": [
+    "./break-ui",
+    "./emil-design-eng",
+    "./interrupt-ui",
+    "./review-animations"
+  ]
+}

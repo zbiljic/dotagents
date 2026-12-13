@@ -72,6 +72,7 @@ the same skills have no prefix: `/zcommit`.
 | `base` | every machine and project |
 | `work` | taking work from a local branch through checks and review to `main` |
 | `extra` | picking from, one skill at a time |
+| `web` | testing layouts with realistic data, refining interactions and reviewing animations in web apps |
 | `swift` | Swift, SwiftUI and macOS apps |
 
 My own skills:
@@ -112,12 +113,20 @@ Copied skills:
 | `cli-gh` | `base` | [PaulRBerg/agent-skills](https://github.com/PaulRBerg/agent-skills) |
 | `show-me` | `base` | [humanlayer/skills](https://github.com/humanlayer/skills) |
 | `improve` | `extra` | [shadcn/improve](https://github.com/shadcn/improve) |
+| `break-ui` | `web` | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
+| `emil-design-eng` | `web` | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
+| `interrupt-ui` | `web` | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
+| `review-animations` | `web` | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
 | `macos-spm-app-packaging` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
 | `swift-concurrency-expert` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
 | `swiftui-liquid-glass` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
 | `swiftui-performance-audit` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
 | `swiftui-ui-patterns` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
 | `swiftui-view-refactor` | `swift` | [Dimillian/Skills](https://github.com/Dimillian/Skills) |
+
+For group entrances, `emil-design-eng` and `review-animations` also point
+to the upstream `choreograph` skill. The `web` set includes the inline
+timing guidance and omits that additional skill.
 
 The pinned commit and license of each one is listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

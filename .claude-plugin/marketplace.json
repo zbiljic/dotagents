@@ -18,6 +18,12 @@
       "category": "Coding"
     },
     {
+      "name": "zweb",
+      "source": "./skills/web",
+      "description": "Stress-test web layouts, refine interactions and review animations",
+      "category": "Coding"
+    },
+    {
       "name": "zswift",
       "source": "./skills/swift",
       "description": "Swift, SwiftUI and macOS app development",

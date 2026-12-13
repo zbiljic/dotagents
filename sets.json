@@ -16,6 +16,10 @@
       "description": "Take work from a local branch through checks and review to main",
       "category": "Coding"
     },
+    "web": {
+      "description": "Stress-test web layouts, refine interactions and review animations",
+      "category": "Coding"
+    },
     "swift": {
       "description": "Swift, SwiftUI and macOS app development",
       "category": "Coding"
