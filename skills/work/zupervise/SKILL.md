@@ -43,15 +43,16 @@ context: item, branch, tab, state, merge commit.
 
 ## One worker per unit
 
-Every unit gets a fresh session. Never give a worker a second unit.
+Start a fresh session per unit. Use the member assigned to `work`.
+If no one has that role, start a fresh session of your own agent and
+model. Never substitute for a configured worker that failed to start.
 
 In Herdr (`HERDR_ENV=1`), use the `herdr` skill for the commands:
 
 1. Create a tab labeled `work <slug>` without taking focus, in the
    directory the unit will use.
-2. Start the member with the role `work` from the member table there,
-   named `work-<slug>`, with the model, effort and arguments the settings
-   give. Do not add an argument that turns permission checks off.
+2. Start the worker there as `work-<slug>` with the selected model and
+   effort. Keep permission checks enabled.
 3. Send the first prompt and wait with the tool's own wait. Do not write
    a polling loop.
 
@@ -114,7 +115,7 @@ is rebased onto the base as the landing before it left it.
 
 When nothing is ready, nothing is running and the request allows new
 plans, start a planner the same way as a worker, in a tab labeled `plan`.
-Use the member with the role `plan`, or the `work` member without one.
+Use the `plan` member if assigned, otherwise follow worker selection above.
 
 ```
 Use the `<plans skill>` skill to find and write the next plans for this
