@@ -23,6 +23,9 @@ description: Use whenever creating a Git commit or drafting a commit message, wh
 
 ## Subject
 
+Keep Git's `fixup!`, `squash!` and `amend!` subjects intact at any length for
+autosquash. Apply these rules to other subjects.
+
 - Name the outcome. If the body has to explain what changed, rewrite the
   subject or reconsider the split.
 - Follow `git log -8 --format=%s`. Without a clear style, use Conventional
@@ -63,7 +66,10 @@ EOF
 Check each commit before moving on.
 
 ```sh
-git log -1 --format=%B | awk 'length > (NR == 1 ? 50 : 72) { printf "line %d: %d characters\n", NR, length }'
+git log -1 --format=%B | awk '
+  NR == 1 && /^(fixup|squash|amend)! / { next }
+  length > (NR == 1 ? 50 : 72) { printf "line %d: %d characters\n", NR, length }
+'
 ```
 
 Shorten flagged subjects when meaning survives and rewrap long body lines.
