@@ -1,0 +1,4 @@
+interface:
+  display_name: "zdebug"
+  short_description: "Trace a failure to its cause"
+  default_prompt: "Use $zdebug to find out why this fails."

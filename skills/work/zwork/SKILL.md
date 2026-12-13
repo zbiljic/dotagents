@@ -114,8 +114,10 @@ removal. Report any retained worktree and why.
 
 ## Steps
 
-1. **Reproduce.** For a bug, use `zprove` before editing. Save the failing
-   case to rerun after the fix.
+1. **Check the premise.** Look for existing behavior that meets the goal
+   or a redundant step you can remove. For a bug, capture the failure
+   with `zprove` before editing. If the cause is unclear, use `zdebug`
+   with that case.
 2. **Change.** Make the smallest change that reaches the goal. Commit
    repository changes, including reports meant for the repo, with
    `zcommit` when installed. Keep local deliverables out of disposable

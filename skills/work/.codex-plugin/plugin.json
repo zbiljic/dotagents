@@ -6,6 +6,7 @@
   },
   "skills": [
     "./zcouncil",
+    "./zdebug",
     "./zfold",
     "./zland",
     "./zpickup",
