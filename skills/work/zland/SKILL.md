@@ -17,7 +17,7 @@ Use the named branch, plan item or task. A direct request with no target
 refers to the current branch.
 
 For a verified **Nothing to land** result, finish any pending plan
-record and archive. Follow only the review tab and worktree steps in
+record and archive. Follow only the review session and worktree steps in
 Clean up. Skip code push, merge, deployment and branch deletion.
 
 A request to land is a request for the whole way there. Whatever the unit
@@ -39,7 +39,7 @@ says.
   rebase.
 - Merging into the base branch and pushing the base branch.
 - Deleting the merged branch on the remote, removing its worktree and
-  closing its review tab. Local branches stay.
+  closing its review sessions. Local branches stay.
 - Deploying, as "Deploy and check" below says.
 
 It does not allow a force push to the base branch, skipping hooks, going
@@ -121,8 +121,9 @@ the settings name the rollback.
 - Record the unit as landed in the plan store, with the merge commit.
 - Delete the branch on the remote if it was pushed. Keep the local branch,
   and any `backup/` branch made for it.
-- Close the unit's review tab, unless `Review tabs:` says to keep it.
-  Close only a tab labeled for this unit.
+- Unless `Review tabs:` says to keep them, close only this unit's review
+  sessions per [Sessions](../zwork/references/sessions.md) from `zwork`.
+  If the reference is missing, report it and leave sessions untouched.
 - Follow worktree cleanup in `zwork` under Worktree safety.
 
 ## Pull requests

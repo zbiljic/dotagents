@@ -1,6 +1,6 @@
 ---
 name: zreview
-description: Use when asked to review a branch or its commits, get a branch reviewed, run another review round or close stale review tabs. Also use before merge and when approved work changes. A standalone review reports findings without edits.
+description: Use when asked to review a branch or its commits, get a branch reviewed, run another review round or close stale review sessions or tabs. Also use before merge and when approved work changes. A standalone review reports findings without edits.
 argument-hint: "[branch | tidy]"
 ---
 
@@ -42,32 +42,18 @@ not put another model in its place without telling the user.
   command in every round: `git diff <base> HEAD`.
 - Write the intent and what is out of scope in a sentence or two.
 
-## The review tab
+## Reviewer sessions
 
-In Herdr (`HERDR_ENV=1`), reviewers run in a tab of their own. Use the
-`herdr` skill for the commands.
+Follow [Sessions](../zwork/references/sessions.md) from the `zwork` skill.
+If you cannot find the reference, report it and stop before starting agents.
+Use read-only mode when available. Start the
+final reviewer only for stage 2 or a dispute. Keep each reviewer with
+one unit. Reuse its session between rounds when possible. Otherwise
+send the same reviewer the brief and ledger again in a fresh session.
 
-- One tab per unit of work, in the current workspace, labeled
-  `review <slug>`. The slug is the branch name without `feature/`.
-- Look for the tab first and reuse it. Otherwise create it without taking
-  focus, with the checkout or worktree of this unit as its directory.
-- Name the agents `first-<slug>` and `final-<slug>`. Agent names are
-  lowercase, at most 32 characters, and unique among live agents, so
-  shorten the slug when needed.
-- Pass the configured model and effort to each agent. Use read-only mode
-  when available. Start the final reviewer only for stage 2 or a dispute.
-- A reviewer belongs to one unit. Never send a new unit to a reviewer that
-  has read another one.
-- If a reviewer stops at an approval prompt, read the prompt. Approve a
-  read of this repository, such as `git diff` or opening a file. Anything
-  else goes to the user.
-- Leave the tab open when the review ends. The user may want to read it,
-  and later rounds reuse it.
-
-Outside Herdr, run the reviewer's CLI without a terminal (`codex exec`,
-`claude -p`) or use a subagent that can run the named model. Continue the
-same reviewer session between rounds when the tool can. Otherwise send the
-brief and the ledger again.
+If a reviewer stops at an approval prompt, read the prompt. Approve
+only a read of this repository, such as `git diff` or opening a file.
+Anything else goes to the user.
 
 Put the brief in a temporary file outside the repository and prompt the
 reviewer to read that file. Wait for the reviewer with the tool's own wait.
@@ -161,7 +147,7 @@ Approve only when every required reviewer has approved, no blocker or
 should is open, and you have no concern of your own.
 
 Report the commit, verdict and review depth. Include reviewers, rounds,
-changes, declined findings with reasons and the open tab when applicable.
+changes, declined findings with reasons and open sessions when applicable.
 
 ## Changes after approval
 
@@ -174,10 +160,11 @@ depth. Otherwise send only the changes to the last reviewer or check
 them yourself for self-review. Use `git range-diff` for rebases and
 `git diff <approved commit> HEAD` otherwise.
 
-## Closing review tabs
+## Closing review sessions
 
-Close a review tab only when its unit is merged or dropped. `zland` does
-this after a merge. When asked to tidy up, list the tabs labeled
-`review <slug>`, close those whose branch is merged into the base branch
-or no longer exists, and list the ones you left. Never close a tab this
-skill did not create.
+Keep sessions available for later rounds until the unit is merged or
+dropped. `zland` handles cleanup after merge. When asked to tidy up,
+follow [Sessions](../zwork/references/sessions.md) from the `zwork` skill.
+If the reference is missing, report it and leave sessions untouched.
+Close only sessions this workflow created for branches merged into the
+base branch or no longer present. List the ones you left.

@@ -39,13 +39,12 @@ its mind.
 
 ## Running it
 
+Follow [Sessions](../zwork/references/sessions.md) from the `zwork` skill.
+If you cannot find the reference, report it and stop before starting agents.
 Start the members in parallel and keep them read-only. Do not edit files
 they are reading.
-
-In Herdr, use the review tab of the unit when it exists: its reviewers
-already know the change. Otherwise use a tab labeled `council <slug>`. See
-the `herdr` skill for the commands. Outside Herdr, run each member's CLI
-without a terminal or use a subagent that can run that model.
+Reuse this unit's reviewer sessions for
+matching members. Close only sessions started for council when it ends.
 
 Do not wait idle. When an answer arrives, check its claims against the code
 at once. Drop a claim that fails the check and note why.

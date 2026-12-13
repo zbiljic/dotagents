@@ -39,22 +39,23 @@ Leave these for the user and list them in the report:
 
 The plan store is the record of each item. Besides it, keep a ledger in a
 temporary file outside the repository, so that a long run survives a lost
-context: item, branch, tab, state, merge commit and local output paths.
+context. Record the item, branch, checkout, session mechanism and ID,
+state, merge commit and local output paths. Share the ledger
+path with the user as soon as you create it, also in `Chat:` if configured.
 
 ## One worker per unit
+
+Follow [Sessions](../zwork/references/sessions.md) from the `zwork` skill.
+If you cannot find the reference, report it and stop before starting agents.
 
 Start a fresh session per unit. Use the member assigned to `work`.
 If no one has that role, start a fresh session of your own agent and
 model. Never substitute for a configured worker that failed to start.
 
-In Herdr (`HERDR_ENV=1`), use the `herdr` skill for the commands:
-
-1. Create a tab labeled `work <slug>` without taking focus, in the
-   directory the unit will use.
-2. Start the worker there as `work-<slug>` with the selected model and
-   effort. Keep permission checks enabled.
-3. Send the first prompt and wait with the tool's own wait. Do not write
-   a polling loop.
+Choose only workers a new supervisor session
+can reach by ID for verification and landing. On recovery, check the
+ledger and reconnect before taking more work. Never send the landing
+prompt to a replacement worker.
 
 ```
 Use the `zwork` skill on <item> from the <store> plan store. I am not
@@ -62,9 +63,6 @@ watching. Work in <path> on branch feature/<slug>. Report the reviewed
 branch or explain why there is nothing to land. Leave worktree removal
 to me. Wait for a separate landing request.
 ```
-
-Outside Herdr, run each worker as a session without a terminal, such as
-`claude -p`, or as a subagent. Say that this is what you did.
 
 While a worker runs, do not touch its checkout. Pass retained output
 paths to later workers and landing prompts. Start the next worker in a
@@ -75,19 +73,24 @@ separate checkout if the previous one holds a local deliverable.
 Check the worker's evidence against the repository and plan. Missing
 verification is a reason to follow up with the worker.
 
+If the session is lost, check the checkout, base and plan store first.
+Preserve verified results. Leave a reviewed, unmerged branch as ready
+for the user. Count unfinished work as blocked. If landing may have
+started, stop the queue until the outcome is known. Never retry blindly.
+
 - **Nothing to land.** Check the evidence and any branch as in `zwork`.
   Confirm completion in the store, including the archive for OpenSpec.
   Have the worker finish any missing record. Count the unit as completed,
   reset the blocked streak and take the next ready item even in a landing
   run. Skip `zland` and preserve local outputs.
 - **Ready.** The branch has changes and no remaining fixups. The worker
-  confirms approval and full verification. Land if requested, otherwise
-  record the ready branch.
+  confirms approval and full verification. Land only if requested
+  and the worker is available. Otherwise record the ready branch.
 - **Ready with doubts.** The report lists something unverified, or a
   decision the user should see. Do not land it. Record it as a ready
   branch for the user and go on.
-- **Blocked.** Record the reason in the plan store, leave the tab open
-  and go on with the next item that does not depend on it. A question
+- **Blocked.** Record the reason in the plan store, preserve any live
+  session and take the next independent item. A question
   left unanswered in the `Chat:` channel ends a worker this way: the user
   answers there and tells the worker to go on.
 - **Waiting at a prompt.** A worker asks only for permission, for
@@ -98,7 +101,7 @@ verification is a reason to follow up with the worker.
   user.
 
 After verifying **Nothing to land** or a successful landing, close the
-worker tab you started, if any. Once the worker exits, clean up the
+worker session you started. Once the worker exits, clean up the
 unit's worktrees as in `zwork` under Worktree safety.
 
 ## Landing
@@ -128,7 +131,7 @@ is rebased onto the base as the landing before it left it.
 ## New plans
 
 When nothing is ready, nothing is running and the request allows new
-plans, start a planner the same way as a worker, in a tab labeled `plan`.
+plans, start a planner the same way as a worker.
 Use the `plan` member if assigned, otherwise follow worker selection above.
 
 ```
@@ -137,8 +140,9 @@ repository. Nobody is here to choose, so follow its rule for running
 without a user. Do not change source code.
 ```
 
-Then read the queue again. Stop planning when the planner adds nothing
-that is ready, or when the rounds from the request are used up.
+Close the finished planner session and read the queue again. Stop
+planning when the planner adds nothing ready or the requested rounds
+are used up.
 
 ## When to stop the whole run
 
@@ -153,5 +157,6 @@ that is ready, or when the rounds from the request are used up.
 ## Report
 
 One line per unit with its state, branch and merge commit or output if any.
-List what remains for the user and why, open tabs, new plans and why the
-run stopped. With `Chat:`, post the report in the channel too.
+Include the ledger path, session mechanism and open session IDs. List
+what remains for the user and why, new plans and why the run stopped.
+With `Chat:`, post the report in the channel too.

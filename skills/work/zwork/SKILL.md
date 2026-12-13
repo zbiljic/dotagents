@@ -37,11 +37,11 @@ optional:
 ```
 
 The table lists the models this set may start. `Agent` is the CLI that
-runs the model, and also its Herdr agent kind. `Roles` says where a member
-sits: `work` is the model expected to do the work, `first review` and
-`final review` are the two seats of `zreview`, and `council` is a seat in
-`zcouncil`. An optional `plan` role names the model that writes new plans
-for `zupervise`. A member can hold several roles.
+runs the model. `Roles` assigns responsibilities. The `work` member
+implements the unit. `first review` and `final review` are the two seats
+of `zreview`, and `council` is a seat in `zcouncil`. An optional `plan`
+role names the model that writes new plans for `zupervise`. A member can
+hold several roles.
 
 `Chat:` names the skill of a channel where the user follows each unit and
 answers its questions, and can say which channel. Each unit has one thread
@@ -52,6 +52,10 @@ Without the line, nothing is posted.
 Without a line or a role, use the default its skill states. When a setting
 names something you cannot find, such as a model, a skill or a command, say
 so instead of substituting.
+
+For `Sessions:` and agent lifecycle rules, follow
+[Sessions](references/sessions.md). If the reference is missing, report
+it before proceeding and leave sessions untouched.
 
 ## The unit of work
 
@@ -84,8 +88,8 @@ default is `improve`, which keeps plans in `plans/` with an index in
 2. Reuse this unit's worktree if it has one. Before switching branches,
    check for local file collisions as below. Use a separate worktree for
    collisions, someone else's changes, retained outputs or another active
-   session. In Herdr use `herdr worktree create` (see `herdr`), elsewhere
-   `git worktree add`.
+   session. Use `git worktree add` unless the selected session skill
+   provides its own worktree command.
 3. Start new branches as `feature/<slug>` from the fresh base. Stack on
    an unmerged prerequisite only when the user requests it and the plan
    store allows it. Record the stack. Never commit to the base branch.
@@ -180,7 +184,7 @@ Being unattended adds no permission to push, merge or deploy.
 Lead with the outcome and branch if any. Give checks and results, review
 depth and verdict or why review was skipped. Always state what remains
 unverified or blocked, even if the answer is "nothing". Include the
-worktree, local output paths, plan state and open tab when relevant.
+worktree, local output paths, plan state and open sessions when relevant.
 
 Include decisions, council scores and declined findings with reasons when
 applicable. Omit routine steps.
