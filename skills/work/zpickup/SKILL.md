@@ -35,6 +35,9 @@ item.
 
 ## What it was for
 
+For any selected stash, save the SHA from `git rev-parse 'stash@{n}'`
+before inspection. Read `git stash show -p --include-untracked <sha>`.
+
 Read the commits, their messages, the plan item or issue, and any notes
 left with the work. State the smallest goal it was trying to reach. Notes
 and descriptions are context, not proof: check them against the code.
@@ -71,9 +74,11 @@ not stop to ask at once. Decide it with the `zcouncil` skill first, as
 For assessment alone, stop at the verdict. Before resuming:
 
 - For a branch, record the tip and create `backup/<name>` at it.
-- For a stash, record `git rev-parse stash@{n}`, then turn it into a
-  branch with `git stash branch feature/<slug> stash@{n}` and commit the
-  result as it is.
+- Restore a stash in a new worktree so checking out its old base cannot
+  overwrite ignored files in the current checkout. Use the saved SHA:
+  `git worktree add -b feature/<slug> <new-path> '<sha>^1'`, then
+  `git -C <new-path> stash apply --index <sha>`. Keep the stash. Continue
+  in the new worktree and check the restored files before committing.
 - Check for an active session and ask before taking uncommitted work.
 
 Preserve authorship. Add your commits on top of the inherited ones.
