@@ -74,8 +74,8 @@ default is `improve`, which keeps plans in `plans/` with an index in
   Follow the store's prerequisite rules in either case.
 - If the base already meets the goal, verify it and follow the store's
   reconciliation rules. Otherwise run the drift check and stop on drift.
-- Its scope list, done criteria and stop conditions are binding. Hitting a
-  stop condition ends the unit with a report.
+- Its scope, done criteria and stop conditions are binding. On a stop
+  condition, follow **Recovering from a stop condition** below.
 - Record it as in progress when you start. When its criteria pass, record
   the approved branch as done but unmerged, or record why nothing needs
   landing.
@@ -129,6 +129,35 @@ removal. Report any retained worktree and why.
    fold review fixes.
 6. **Report**, then stop. With `Chat:`, post it in the unit's thread too.
 
+## Recovering from a stop condition
+
+Stop the affected work immediately. Record and report the blocker and
+evidence as the plan store requires. End the unit on drift, a safety or
+scope violation, or an explicit user stop. If permission or a product
+decision is needed, ask the user. For a technical blocker, including one
+found during review, continue in the same session after that report:
+
+1. Use `zdebug` on the failing case. Identify which assumption failed.
+2. Choose a clear in-scope correction. For competing approaches, follow
+   **Before asking the user** below, including `zcouncil`.
+3. Before refreshing any excerpts, check for drift since the unit started.
+   Compare its starting revision with the fresh base and separately
+   inspect the branch commits and working tree. Exclude only changes
+   verified as this unit's work. Stop on drift.
+4. Reconcile through the plan store. Refresh or replace the plan against
+   the actual checkout, preserving the goal, scope, constraints, safeguards,
+   acceptance criteria and evidence. Run the revised plan's prerequisite
+   and drift checks. If ready, publish the revision and its in-progress claim
+   on this branch in one store update. Stay blocked if the checks fail
+   or the store cannot preserve ownership.
+5. Undo obsolete parts of this unit's work in follow-up changes. Turn
+   the failure into a regression test where possible. Resume
+   implementation, proof and review.
+
+Allow at most two recovery attempts per unit, including replacement
+plans. End the unit blocked if no viable approach remains, the same
+blocker recurs without new evidence, or both attempts fail.
+
 ## Nothing to land
 
 Use this only when the base already meets the goal or the task calls
@@ -142,11 +171,13 @@ empty commits, branch review, folding and landing. Continue from the base.
 
 ## Several plans
 
-When asked to keep going, start the next ready item after each report.
-Give each unit its own branch.
+When asked to keep going, start the next ready item only after the
+current unit's final report of an approved branch or **Nothing to land**.
+A blocker report during recovery does not advance the queue. Give each
+unit its own branch.
 
-End the run when an item is blocked, a stop condition is hit, review ends
-without approval, or nothing is ready.
+End the run if nothing is ready or if, after any allowed recovery, the
+unit remains blocked or review ends without approval.
 
 This keeps every unit in one session and lands nothing. For a long run,
 for landing each unit, or for new plans when the queue is empty, the user

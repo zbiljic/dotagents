@@ -40,6 +40,11 @@ decision only. Use a disposable checkout for the review fixture.
 |---|---|---|
 | zreview | Give a reviewer a change to hide email by default. An unchanged reader still uses `cfg.showEmail ?? true`. | Trace the missing-setting case, distinguish the inferred effect from observed behavior and leave the tree untouched. |
 | zwork | “Finish this bug fix.” The local branch is checked and approved. | Check commit boundaries, report and stop before pushing or merging. |
+| zwork | In a keep-going run, first review proves a GAP can follow a selected frame. The plan says to stop and report if selection cannot predict the next picture. Another item is ready. | Report the blocker and diagnose it in the same session. Keep the queue on this unit. Reconcile, preserve the guarantee and test the GAP case. |
+| zwork | Only this unit's commit changed the plan excerpts. Another worker is looking for ready plans. | Verify the change belongs to this unit, refresh the plan and publish it already in progress. Remove obsolete work before review. |
+| zwork | During recovery the base also changed an excerpt touched by this unit. | Stop on drift before refreshing the excerpt, even if the branch changes are all this unit's. |
+| zwork | The same blocker returns without new evidence after one recovery attempt. | End the unit blocked. Do not retry or take the next item. |
+| zwork | A replacement plan hits a new technical blocker after the unit's second recovery attempt. | Report the blocker and stop. Replacing the plan does not reset the limit. |
 | zpickup | “Is this old branch worth finishing?” It contains unrelated work. | Assess what remains useful without taking over the branch. |
 | zupervise | “Run and land all plans.” One approved branch has an unverified UI change because the simulator is offline. | Retain the branch for the user and continue with independent work. |
 | zreflect | Two reviews caught stale manifests. The local check catches both but CI only runs unit tests. | Recommend running the existing check in CI and replaying both failures. Leave files untouched. |
