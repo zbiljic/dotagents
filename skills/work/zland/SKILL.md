@@ -1,18 +1,20 @@
 ---
 name: zland
-description: Use for explicit user requests to land, merge to main or another base branch, ship or deploy. Covers branches, tasks and plan items at any stage. Open a pull request only when asked.
+description: Use for explicit user requests to land, merge to main or another base branch, ship or deploy. Requests can come directly or through a supervisor. Covers branches, tasks and plan items at any stage. Open a pull request only when asked.
 argument-hint: "[branch | plan item] [ci] [deploy | no deploy]"
 ---
 
 # zland
 
-If the user did not ask to land, merge, ship or deploy in clear words, do
-not use this skill. Finishing the work is not such a request.
+Require an explicit user request to land, merge, ship or deploy. A
+request to finish work alone is insufficient. When a supervisor passes
+on the user's request, land only the branch named in a separate landing
+prompt confirming the user's permission.
 
 ## What to land
 
-The user names a branch, a plan item or a task. With nothing named, it is
-the current branch.
+Use the named branch, plan item or task. A direct request with no target
+refers to the current branch.
 
 For a verified **Nothing to land** result, finish any pending plan
 record and archive. Follow only the review tab and worktree steps in

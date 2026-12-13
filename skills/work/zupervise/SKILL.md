@@ -17,9 +17,8 @@ Read these from the user's request. Nothing here is assumed.
 
 - **How far.** A number of units, a list of items, or the whole queue.
   Without it, run what is ready now and stop.
-- **Landing.** Only when the request says to land or merge. It is then the
-  explicit request that the `zland` skill needs, for the units of this run.
-  Without it, every unit stops as a reviewed branch.
+- **Landing.** Relay the user's explicit request to land or merge only
+  for the units it covers. Leave other reviewed branches local.
 - **Deploying.** Only when the request says so.
 - **New plans.** Only when the request says to continue with new plans,
   and for the number of rounds it gives. Without a number, one round.
@@ -61,7 +60,7 @@ In Herdr (`HERDR_ENV=1`), use the `herdr` skill for the commands:
 Use the `zwork` skill on <item> from the <store> plan store. I am not
 watching. Work in <path> on branch feature/<slug>. Report the reviewed
 branch or explain why there is nothing to land. Leave worktree removal
-to me.
+to me. Wait for a separate landing request.
 ```
 
 Outside Herdr, run each worker as a session without a terminal, such as
@@ -104,12 +103,14 @@ unit's worktrees as in `zwork` under Worktree safety.
 
 ## Landing
 
-One unit lands at a time. Send the second prompt to the same worker, which
-still knows the change:
+Land one unit at a time. Send the same worker the prompt below with the
+reviewed branch name and any CI instructions. Keep `no deploy` even if
+`Deploy:` names a command. Use `deploy` only when the user requested it
+for this unit.
 
 ```
-Use the `zland` skill on this branch. This is the request to land it.
-<CI and deploy, as the user's request and the settings say.>
+The user authorized landing this unit. Use `zland` to land <branch>,
+no deploy.
 ```
 
 If `zland` reports nothing to land, handle it as above. Otherwise confirm
