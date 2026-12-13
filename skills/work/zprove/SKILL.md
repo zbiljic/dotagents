@@ -6,10 +6,8 @@ argument-hint: "[local | ci | deployed]"
 
 # zprove
 
-Proof is evidence you observed yourself in this session: command output, a
-reproduction, a screenshot. Reading the code and concluding that it works is
-not proof. Neither is a result from an earlier session or another agent's
-report, until you run it again.
+Use evidence you observed in this session. Code inspection, earlier runs
+and other agents' reports point to what to check yourself.
 
 ## Pick the most direct proof
 
@@ -19,13 +17,15 @@ report, until you run it again.
   revision. Even on failure, clean up with `git worktree remove <path>`.
   Keep it if it holds work to preserve. Never force removal. Report any
   retained path or missing evidence.
-- **The project's checks.** Find what CI runs in the CI config and the task
-  runner, and run the same commands locally: typecheck, lint, tests. Start
-  with what the change touches, then run the whole set when it is cheap.
-- **Behavior without a test.** Add one focused test that fails without the
-  change, when the repository has a test setup. One test, not a suite.
-- **UI and runtime behavior.** Run the app and look at the change. Green
-  tests on mocks do not show that it works for the user.
+- **Runtime behavior.** Look for a project verification skill, README or
+  task that shows how to launch the app, supply test data and observe the
+  result. Exercise the real path and check the output or screen the user
+  sees. Clean up only data you created for the check.
+- **Project checks.** Run the CI commands locally from the task runner
+  or CI config. Start with affected checks, then run the rest when cheap.
+- **Missing coverage.** When implementing in a project with tests, add
+  one focused test that fails without the change. For proof alone, leave
+  project files untouched.
 
 ## Three places
 
@@ -48,11 +48,9 @@ project's docs name. Never guess a deploy command or a URL.
 
 ## When you cannot prove it
 
-Say so. Do not report a change as verified because the code looks right or
-the tests you could run passed. Name what is unverified and why: no test
-setup, a service you cannot reach, a platform you cannot run.
-
-When the user is not watching, an unprovable change is a reason to ask.
+Name the behavior still unverified and what prevented the check. Passing
+other tests cannot establish it. Return that gap to the calling workflow
+to decide whether to continue or ask.
 
 ## Report
 
