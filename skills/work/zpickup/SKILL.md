@@ -80,7 +80,9 @@ not stop to ask at once. Decide it with the `zcouncil` skill first, as
 
 ## Rebase
 
-1. Rebase onto the freshly fetched base branch.
+1. Check for local file collisions as in `zwork` under Worktree safety.
+   Rebase onto the fetched base with `--no-update-refs` to keep the backup
+   in place.
 2. Resolve each conflict by the intent of the work and the newer rules of
    the base. If a conflict shows that the two disagree about the product,
    stop and reconsider the verdict.

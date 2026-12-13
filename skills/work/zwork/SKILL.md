@@ -81,15 +81,28 @@ default is `improve`, which keeps plans in `plans/` with an index in
 
 1. Fetch, then find the base branch: `Base:`, else `main`, else the remote's
    default branch.
-2. Create `feature/<slug>` from the fresh base. Never commit to the base
-   branch.
-3. Use a worktree instead of the current checkout when the checkout is not
-   yours alone: it has uncommitted changes you did not make, or another
-   agent session is working in it. If you are already in a worktree made
-   for this unit, stay there. In Herdr, create it with `herdr worktree
-   create` (see the `herdr` skill). Elsewhere use `git worktree add`. A new
-   worktree has no installed dependencies or build output, so install them
-   before running checks.
+2. Reuse this unit's worktree if it has one. Before switching branches,
+   check for local file collisions as below. Use a separate worktree for
+   collisions, someone else's changes, retained outputs or another active
+   session. In Herdr use `herdr worktree create` (see `herdr`), elsewhere
+   `git worktree add`.
+3. Start new branches as `feature/<slug>` from the fresh base. Never
+   commit to the base branch. Install missing dependencies before checks.
+
+## Worktree safety
+
+Before a checkout, rebase, merge or worktree removal, inspect
+`git status --short --ignored`, including files inside listed directories.
+
+For a branch switch, rebase or merge, compare untracked and ignored
+paths against `git diff --name-only --no-renames HEAD <target>` and the
+paths touched by each commit to replay. Stop that operation in this
+checkout on any collision, including file/directory conflicts.
+
+After landing, remove only clean worktrees created for this unit. Keep
+worktrees still in use by another session or holding local deliverables,
+including ignored files. Run `git worktree remove <path>` from outside
+the worktree. Never force removal. Report any retained worktree and why.
 
 ## Steps
 

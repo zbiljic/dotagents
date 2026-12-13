@@ -36,7 +36,8 @@ stop before creating a backup or worktree.
 
 ## Keep it safe
 
-1. Create a backup branch at the tip: `backup/<slug>-<short sha>`, where
+1. Check for local file collisions as in `zwork` under Worktree safety.
+   Create a backup branch at the tip: `backup/<slug>-<short sha>`, where
    `<slug>` is the branch name with `/` turned into `-`.
 2. Rewrite the branch. Pass `--no-update-refs` to every rebase, so the
    backup and other branches stay where they are.

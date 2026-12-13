@@ -50,10 +50,11 @@ done yet is a step to take, not a reason to stop:
    after approval.
 3. **Folded.** No fixup commits are left on the branch. Run the `zfold`
    skill if there are.
-4. **Up to date.** Fetch. If the base moved, rebase onto it. Rerun
-   relevant `zprove` checks on the rebased head even if the rebase was
-   clean and touched different files. Use `git range-diff` and repeat
-   review and folding only for changed patches.
+4. **Up to date.** Fetch. If the base moved, check for local file
+   collisions as in `zwork` under Worktree safety before rebasing onto it
+   with `--no-update-refs`. Rerun relevant `zprove` checks on the rebased head
+   even if the rebase was clean and touched different files. Use
+   `git range-diff` and repeat review and folding only for changed patches.
 5. **CI,** when the project has it and the user or the `CI:` setting wants
    it. Look at what triggers CI. If it runs only for pull requests, say so
    and do not open one to get a run. Otherwise push the branch and wait
@@ -72,9 +73,11 @@ Merge the way the repository's history shows. Linear history means a
 fast-forward after the rebase (`git merge --ff-only`). Use merge commits or
 a squash only where recent history uses them.
 
-The base branch is usually checked out in the main checkout. Merge there
-when that checkout is clean. If it holds someone's uncommitted work, stop
-and say so.
+Find the base checkout with `git worktree list`. If the base is free and
+the main checkout holds a previous output, use a temporary worktree for
+the base. Stop for uncommitted work other than known local outputs.
+Check the base checkout against the incoming branch as in `zwork` under
+Worktree safety. Use `--no-overwrite-ignore` as an extra precaution only.
 
 Push the base branch when the project has a remote. If the push is
 rejected, stop. Do not retry with force. A protected branch is the one case
@@ -110,9 +113,9 @@ the settings name the rollback.
 - Record the unit as landed in the plan store, with the merge commit.
 - Delete the branch on the remote if it was pushed. Keep the local branch,
   and any `backup/` branch made for it.
-- Remove the worktree created for it.
 - Close the unit's review tab, unless `Review tabs:` says to keep it.
   Close only a tab labeled for this unit.
+- Follow worktree cleanup in `zwork` under Worktree safety.
 
 ## Pull requests
 
