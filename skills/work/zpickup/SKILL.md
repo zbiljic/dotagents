@@ -1,6 +1,6 @@
 ---
 name: zpickup
-description: Use when asked to pick up, resume, finish or revive old work, list what is unfinished, or decide whether a change is still worth finishing. Covers old branches, stashes, worktrees, uncommitted changes and stalled plan items. For inventory or assessment alone, leave the work untouched.
+description: Use when asked to pick up, resume, finish or revive old work, catch the user up on it, list what is unfinished, or decide whether a change is still worth finishing. Covers old branches, stashes, worktrees, uncommitted changes and stalled plan items. For inventory, assessment or a catch-up alone, leave the work untouched.
 argument-hint: "[branch | stash | path | plan item]"
 ---
 
@@ -24,8 +24,8 @@ What the user wrote after the skill name says what to pick up:
 
 With nothing named, list unfinished work, one line each:
 
-- `git branch --no-merged <base>` with the last commit date and how far
-  each branch is ahead and behind.
+- `git branch --no-merged <base>`, leaving out `backup/*`, with the last
+  commit date and how far each branch is ahead and behind.
 - `git stash list`.
 - `git worktree list`.
 - Items the plan store shows as in progress (see the `zwork` skill).
@@ -47,11 +47,13 @@ and descriptions are context, not proof: check them against the code.
 Fetch, then read what the base branch gained since the work branched off:
 
 - Is the same problem already solved?
+- Did it already land as other commits, such as a squash merge? If the
+  branch was pushed and you can reach its host, look for a pull request
+  from it, open or closed.
 - Was the code it changes moved, deleted or simplified on purpose?
 - Did APIs, types or schemas it relies on change?
 - Would it bring back old behavior, or create a second way to do one
   thing?
-- Is the benefit still worth the cost of keeping it?
 
 ## Verdict, before the rebase
 
@@ -60,18 +62,30 @@ Fetch, then read what the base branch gained since the work branched off:
 - **REWORK.** The goal still matters, but the old code would be the wrong
   shape now. Say what you will redo in two lines, then continue.
 - **DROP.** It is superseded or no longer worth its cost. Give the
-  evidence and stop. Do not delete the branch or the stash unless asked.
+  evidence and stop. Delete or close nothing unless asked.
 
 Be willing to say DROP. Age alone is not evidence, and effort already
 spent is not a reason to keep work alive.
 
-When the verdict is a close call, or a rewrite would change the goal, do
-not stop to ask at once. Decide it with the `zcouncil` skill first, as
-"Before asking the user" in the `zwork` skill says.
+Settle a close call, or a rewrite that would change the goal, with
+`zcouncil` before asking, as "Before asking the user" in `zwork` says.
+For a catch-up alone, name it as the decision in Next step instead.
+
+## Brief
+
+For assessment or a catch-up alone, stop at the verdict with a brief the
+user can read in 15 seconds. Use plain words, not commit logs:
+
+- **What it is:** the problem, and why it matters now, in one sentence.
+- **Where it's at:** what is built. For a branch, also how far behind
+  the base and whether it merges cleanly
+  (`git merge-tree --write-tree <base> <branch>`).
+- **What's left:** up to three items, or nothing.
+- **Next step:** the verdict as one action or decision.
 
 ## Keep the original
 
-For assessment alone, stop at the verdict. Before resuming:
+Before resuming:
 
 - For a branch, record the tip and create `backup/<name>` at it.
 - Restore a stash in a new worktree so checking out its old base cannot
