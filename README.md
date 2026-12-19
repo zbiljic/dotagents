@@ -87,7 +87,7 @@ My own skills:
 | `zcouncil` | `work` | Asks models of different providers the same question and reports where they differ |
 | `zfold` | `work` | Folds review fixes into the commits they correct, regroups or splits commits, keeping the final tree |
 | `zland` | `work` | Merges a reviewed branch into `main` when asked, with optional CI and deploy |
-| `zupervise` | `work` | Runs the plan queue: a fresh worker session per plan, landing and new plans when asked |
+| `zupervise` | `work` | Runs the plan queue, a fresh worker session per plan; `go` lands eligible branches and plans up to three more rounds |
 | `zpickup` | `work` | Finds an old branch, stash or stalled item, decides if it is still worth it, and finishes it |
 | `board` | `extra` | Chats with the user on the team's Vercel Board: posts progress, asks and waits for answers |
 | `openspec-improve` | `extra` | Audits a repository and writes `improve`-style plans as OpenSpec changes in the shared plans repository; the plan store for `work` |
