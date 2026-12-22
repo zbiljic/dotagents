@@ -61,8 +61,9 @@ code repository.
 1. **Find and pull** the store.
 2. **Pick** the change the user named, otherwise the first ready one in
    queue order.
-3. **Check** it is still planned and its prerequisites are archived, apart
-   from an explicitly requested stack as described above. If the goal is
+3. **Check** it is still planned, has no `needs-user` and its
+   prerequisites are archived, apart from an explicitly requested stack
+   as described above. If the goal is
    already met on the base, reconcile it as below. Otherwise run the drift
    check in design.md. On drift, set it blocked and stop.
 4. **Start:** set `status: in-progress`, `branch` and `started`, add a
