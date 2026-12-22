@@ -20,7 +20,15 @@ lives in the frontmatter of proposal.md and in dated entries under
 | Rejected | Change folder removed; an entry in `rejected.md` |
 
 - **Queue order:** ready changes by `priority` (P1 first), then
-  `created`, then name.
+  numeric `order` ascending (missing last), then creation date from
+  `.openspec.yaml` and change name. Apply this within a single project.
+  Read the project roadmap for sequencing rationale. Recompute from live
+  proposals after every landing. Skip unavailable work even if ranked first.
+  An explicit request selects a change but does not waive prerequisites.
+- **Roadmap:** every commit below that changes a status or archives,
+  rejects or adds a change also refreshes the project's `roadmap.md` by
+  [roadmap.md](roadmap.md#refresh-on-every-queue-change). That includes
+  claims, blocks, done and landing records.
 - **High risk:** `risk: HIGH`.
 - **Left for the user:** `needs-user: <the decision, credential or access
   needed>`, also for a `direction` spike that ends in a product choice.
@@ -101,6 +109,9 @@ and `rejected.md`. Check the code repository before changing any state:
   another look. An archived
   prerequisite does not prove its outcome exists: verify it before
   releasing dependent changes.
+
+Review order and milestone notes affected by replacements, dependency
+changes or new priorities. Preserve the rank on blocked work.
 
 Finish with change names: verified and archived, refreshed, still blocked or
 unverified, rejected, and ready next. Never turn an unknown result into

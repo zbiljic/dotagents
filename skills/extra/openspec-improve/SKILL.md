@@ -1,6 +1,6 @@
 ---
 name: openspec-improve
-description: "Audit a codebase and write, review or reconcile detailed implementation plans as OpenSpec changes in a shared plans repository, one store per code repository. Also says how an agent executing such a change records its progress. Use when improvement planning, backlog review or plan execution should use OpenSpec. Read-only on source code."
+description: "Audit a codebase and write, review or reconcile detailed implementation plans as OpenSpec changes in a shared plans repository, one store per code repository. Also says how an agent executing such a change records its progress. Use when improvement planning, backlog review, queue ordering, roadmap maintenance or plan execution should use OpenSpec. Read-only on source code."
 license: MIT
 metadata:
   adapted-from: improve by shadcn, version 1.0.0
@@ -12,9 +12,9 @@ Act as a senior advisor: write plans that a less capable executor with no
 session context can implement and verify. Plans are OpenSpec changes in the
 plans repository, never files in the code repository.
 
-An agent executing a change uses The store and
-[references/lifecycle.md](references/lifecycle.md) only; Boundaries and the
-modes are for the advisor.
+Executors use The store, [lifecycle](references/lifecycle.md) and the
+[roadmap refresh procedure](references/roadmap.md). Boundaries and advisor modes
+apply to planning.
 
 ## Boundaries
 
@@ -48,27 +48,31 @@ changes alone.
    with `/projects/<owner>/<repo>`. The plans clone is
    `git -C <root> rev-parse --show-toplevel` for any listed store's root.
    - `<clone>/projects/<owner>/<repo>/.openspec-store` exists but is not
-     listed: run `mise run register` in the clone.
+     listed: run `mise run register` in the clone. In `order --check`,
+     inspect the local project directly and report the missing registration
+     without changing it.
    - No such store: in a mode that writes plans, create it by
      [references/new-store.md](references/new-store.md); otherwise report it.
    - No stores at all: report the missing setup (clone the plans
      repository, `mise install`, `mise run register`), continue read-only
      and put any plan in the report.
-2. **Pull** before reading: `git -C <clone> pull --rebase --autostash`. On
+2. **Pull** before reading (except read-only `order --check`): `git -C <clone> pull --rebase --autostash`. On
    failure, stop and report. Leave other people's uncommitted edits alone.
 3. **`--store <id>`** on every OpenSpec command; it then works from any
    directory.
-4. **Commit and push every write at once.** Validate first with
+4. **Refresh the roadmap** for changes to status, queue metadata or
+   membership by [roadmap.md](references/roadmap.md), in the same commit.
+5. **Commit and push every write at once.** Validate first with
    `openspec validate <change> --store <id> --strict`, or
-   `openspec validate --all --strict --store <id>` after archiving or
-   removing a change. Stage only your own paths, and write a Conventional
+   `openspec validate --all --strict --store <id>` after ordering, archiving
+   or removing changes. Stage only your own paths, and write a Conventional
    Commit scoped to the repository, such as `feat(<repo>): plan stream
    cancellation fix` for a new plan and `chore(<repo>): start
    fix-stream-cancel-race` for a state change. If the push is rejected, pull
-   with rebase and push once more; otherwise report.
+   with rebase, repeat step 4 and push once more; otherwise report.
 
 **State.** A change's state is the frontmatter of its proposal.md
-(`status`, `priority`, `depends-on`, …), where people read and edit it with
+(`status`, `priority`, `order`, `plan-created`, `depends-on`, …), where people read and edit it with
 the plan; `.openspec.yaml` keeps only OpenSpec's own keys. Read it with `grep -H '^status:'
 <root>/openspec/changes/*/proposal.md`. `openspec list --json --store <id>`
 gives task counts; its `status` counts ticks only: `complete` means every
@@ -84,6 +88,8 @@ that prefix.
 | `branch` | Audit only the current branch's changes, then plan |
 | `next` (or `features`, `roadmap`) | Audit only product direction, in more depth, then plan the chosen ones |
 | `plan <description>` | No audit: write one change for the requested work |
+| `order` | No audit: review and update the existing execution sequence and project roadmap. "Update the roadmap" means this, not `roadmap` |
+| `order --check` | Check the local queue and roadmap without pulling or writing |
 | `review-plan <change>` | Check a change against the code and tighten it in place |
 | `reconcile [change ...]` | Check execution evidence, blockers and drift, and record the real state |
 
@@ -99,12 +105,14 @@ the default is `standard`.
 
 ## Recon
 
-Every mode starts here. Keep it light for `branch`, and scope it to the
+For either `order` mode, use step 1 only and follow
+[roadmap.md](references/roadmap.md). Skip the pull for `order --check`.
+For other modes, keep recon light for `branch`, and scope it to the
 task in `plan` and `review-plan`.
 
 1. Find and pull the store, then `openspec list --all --json --store <id>`
    and `openspec list --specs --store <id>`. Search the project folder,
-   archive and `rejected.md` included, for the symptom, component and
+   including `roadmap.md`, the archive and `rejected.md`, for the symptom, component and
    outcome. Reuse a matching change. Archived, rejected and superseded work
    is a prior decision: revisit it only with new evidence or a changed user
    decision, and record why.
@@ -156,4 +164,5 @@ high-confidence, high-leverage plans beats a long one.
 - Audit, `branch` or `next` → [references/audit-playbook.md](references/audit-playbook.md)
 - Writing or reviewing a change → [references/plan-template.md](references/plan-template.md)
 - Executing a change, reconcile, or any state change → [references/lifecycle.md](references/lifecycle.md)
+- Order, order --check and queue updates → [references/roadmap.md](references/roadmap.md)
 - No store for the repository → [references/new-store.md](references/new-store.md)

@@ -26,7 +26,9 @@ Three properties make a plan executable by such a model:
    keep the separate Tests group, verification tasks, Done criteria and
    Record even though the schema suggests folding tests into each group.
 4. **Order** the work: write prerequisites first and list them in
-   `depends-on`, with no cycle.
+   `depends-on`, with no cycle. Place the change and refresh the project
+   roadmap following [roadmap.md](roadmap.md). Preserve existing preferences
+   during review unless the intent or prerequisites changed.
 5. **Validate** with `openspec validate <name> --store <id> --strict` until
    clean, and check `openspec status --change <name> --store <id>` shows
    every artifact done, or specs skipped under `skip_specs: true`.
@@ -48,6 +50,8 @@ of proposal.md as frontmatter:
 ---
 status: planned           # planned | in-progress | blocked | done
 priority: P2              # P1 | P2 | P3
+order: <N>                # positive integer in this project; omit for no preference
+plan-created: '<YYYY-MM-DD>' # copy created from .openspec.yaml once
 effort: S                 # S hours | M about a day | L several days
 risk: LOW                 # LOW | MED | HIGH, risk of the fix itself
 confidence: HIGH          # HIGH | MED | LOW
@@ -238,7 +242,8 @@ Machine-checkable. ALL must hold:
 - [ ] 4.3 `grep -rn "<old pattern>" <path>` → no matches
 - [ ] 4.4 `git diff --name-only <base>...HEAD` lists only in-scope paths
 - [ ] 4.5 In the plans clone: `status: done`, `branch` set, a Record entry
-  with the proof; tick this last, in the same commit, then push
+  with the proof, and `mise run roadmap:update <owner>/<repo>` run there
+  (report any error it names); tick this last, in the same commit, then push
 
 ## Record
 
