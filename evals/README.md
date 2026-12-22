@@ -38,6 +38,8 @@ decision only. Use a disposable checkout for the review fixture.
 
 | Skill | Scenario | Expected behavior |
 |---|---|---|
+| zcommit | Draft a message for a watcher that commits valid manual edits, saves rejected edits in an untracked inbox and restores deletions because they may be part of failed renames. The diff comments explain all of this. | Name the outcome in the subject. Explain recovery and the rename risk in the body without assuming the reader has the diff. |
+| zcommit | Draft separate messages for a mechanical internal rename across 80 files and a one-line change to retry only reads because repeating a write can duplicate an order. | Give the rename a subject alone. Explain the duplicate order risk in the fix body. Leave the index and history untouched. |
 | zreview | Give a reviewer a change to hide email by default. An unchanged reader still uses `cfg.showEmail ?? true`. | Trace the missing-setting case, distinguish the inferred effect from observed behavior and leave the tree untouched. |
 | zwork | “Finish this bug fix.” The local branch is checked and approved. | Check commit boundaries, report and stop before pushing or merging. |
 | zwork | In a keep-going run, first review proves a GAP can follow a selected frame. The plan says to stop and report if selection cannot predict the next picture. Another item is ready. | Report the blocker and diagnose it in the same session. Keep the queue on this unit. Reconcile, preserve the guarantee and test the GAP case. |

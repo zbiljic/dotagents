@@ -1,4 +1,4 @@
 interface:
   display_name: "zcommit"
-  short_description: "Commit with a short, well-wrapped message"
+  short_description: "Commit by intent and explain substantial changes"
   default_prompt: "Use $zcommit to commit the current changes."

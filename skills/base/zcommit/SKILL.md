@@ -1,6 +1,6 @@
 ---
 name: zcommit
-description: Use whenever creating a Git commit or drafting a commit message, whether requested directly or as part of a larger task. Group changes by intent and default to a short subject alone.
+description: Use whenever creating a Git commit or drafting a commit message, whether requested directly or as part of a larger task. Group changes by intent and explain substantial changes in the body.
 ---
 
 # zcommit
@@ -29,10 +29,10 @@ description: Use whenever creating a Git commit or drafting a commit message, wh
 Keep Git's `fixup!`, `squash!` and `amend!` subjects intact at any length for
 autosquash. Apply these rules to other subjects.
 
-- Name the outcome. If the body has to explain what changed, rewrite the
-  subject or reconsider the split.
-- Follow `git log -8 --format=%s`. Without a clear style, use Conventional
-  Commits, e.g. `fix(auth): refresh token before expiry`.
+- Name the primary outcome in concrete terms a maintainer would search
+  for in `git log`. Use the project's names for the affected behavior.
+- Match the subject format in `git log -8 --format=%s`. Without a clear
+  style, use Conventional Commits, e.g. `fix(auth): refresh token before expiry`.
 - Use the imperative, a lowercase description and no trailing period.
 - Aim for 50 characters. Cut incidental detail. Avoid abbreviations.
   Never exceed 72.
@@ -41,22 +41,38 @@ autosquash. Apply these rules to other subjects.
 
 ## Body
 
-Default to the subject alone. What would a future maintainer still need to
-know after reading the subject and diff, including comments? If nothing,
-stop there.
+Read the message as a maintainer scanning `git log` without the diff.
+Use the subject alone for self-explanatory changes, even a mechanical
+rename across many files.
 
-Keep only a known reason, trade-off, failure mode or required migration step
-that answers that question. One sentence often suffices. Skip feature lists,
-test walkthroughs and local Git housekeeping.
+Write a body for substantial changes in behavior or when the reason
+or consequences are hard to infer from the subject. Explain what
+changes and why it matters. For a new workflow, describe how the parts
+work together. Even a small fix may need a sentence about a failure
+mode, trade-off or migration step. Use only facts supported by the
+change or task context. Skip file lists, test walkthroughs and local
+Git housekeeping.
 
 Leave a blank line after the subject. Use short prose or bullets without
 headings. Wrap at 72 characters except for unbreakable URLs, commands or
 trailers.
 
+```text
+feat: validate and commit manual file edits
+
+The server checks references across each batch of edits from the
+file watcher. It saves rejected edits and the reasons for rejection
+in an untracked inbox.
+
+If a file fails an individual check, the server restores files
+deleted in the same batch because a deletion may be half of a
+failed rename.
+```
+
 ## Commit and check
 
 When the index contains exactly the group, use `git commit -m 'subject'`
-or, when a body earns its place,
+or, for a message with a body,
 
 ```sh
 git commit -F - <<'EOF'
@@ -67,10 +83,10 @@ because the refresh ran only after the server rejected the token.
 EOF
 ```
 
-To leave other staged changes alone, use
-`git commit --only -m 'subject' -- <paths>` only when every working-tree
-change in those paths belongs in the commit. Include deletions and both
-sides of renames.
+To leave other staged changes alone, add `--only` to either command
+and put `-- <paths>` after the options, before any `<<'EOF'`.
+Use this only when every working-tree change in those paths belongs in
+the commit. Include deletions and both sides of renames.
 
 Check the committed paths and message before moving on.
 

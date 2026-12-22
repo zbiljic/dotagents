@@ -79,7 +79,7 @@ My own skills:
 
 | Skill | Set | What it does |
 |---|---|---|
-| `zcommit` | `base` | Commits the current changes with a short subject, and a body only when it adds something |
+| `zcommit` | `base` | Groups changes by intent and explains substantial or non-obvious changes in the commit body |
 | `zwork` | `work` | Finishes a request or plan item with a reviewed branch or a verified result that needs no merge |
 | `zdebug` | `work` | Diagnoses failures and regressions with a reproducible case and a comparison |
 | `zprove` | `work` | Gets evidence that a change works: locally, in CI, or deployed |
