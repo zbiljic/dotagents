@@ -107,8 +107,8 @@ Keep a ledger: id, severity, and one of `fixed`, `disputed`, `declined`.
 
 Commit each fix as a fixup of the commit on the branch that it corrects
 (`git commit --fixup=<sha>`), so that `zfold` can put it there later. A fix
-that corrects nothing on the branch is a normal commit. Do not rewrite
-commits while the review is open.
+that corrects nothing on the branch is a normal commit, made with
+`zcommit`. Do not rewrite commits while the review is open.
 
 After fixing, run the checks again and look at
 `git diff --shortstat <base> HEAD`. If review made the diff grow, look for

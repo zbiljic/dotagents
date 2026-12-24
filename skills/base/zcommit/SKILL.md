@@ -24,6 +24,15 @@ description: Use whenever creating a Git commit or drafting a commit message, wh
   partial staging, leave the index intact and ask. Otherwise stage each
   group by path or hunk and verify what will be committed before committing.
 
+## Who writes it
+
+You do, by the rules below, unless your agent instructions (`AGENTS.md`,
+`CLAUDE.md` or the file your agent uses) name a writer in a `Commits:`
+line under `## Work`. Then get each message as
+[references/writer.md](references/writer.md) says. A project's line wins
+over the global one, and `none` means no writer. When asked to write it
+yourself, do so whatever the line says.
+
 ## Subject
 
 Keep Git's `fixup!`, `squash!` and `amend!` subjects intact at any length for

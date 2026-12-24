@@ -12,9 +12,9 @@ to `zland` and happen only when the user asks for them.
 ## Settings
 
 The skills of this set read a `## Work` section in the agent instructions
-(`AGENTS.md` or `CLAUDE.md`). A project's section wins over the global one,
-line by line, and a project's table replaces the global one. Every part is
-optional:
+(`AGENTS.md`, `CLAUDE.md` or the file your agent uses). A project's
+section wins over the global one, line by line, and a project's table
+replaces the global one. Every part is optional:
 
 ```markdown
 ## Work
@@ -32,6 +32,7 @@ optional:
 - CI: push the branch only when asked
 - Deploy: none
 - Workers: 1
+- Commits: none
 - Chat: none
 - Decisions: council before asking, pass at 8/10
 ```
@@ -42,6 +43,11 @@ implements the unit. `first review` and `final review` are the two seats
 of `zreview`, and `council` is a seat in `zcouncil`. An optional `plan`
 role names the model that writes new plans for `zupervise`. A member can
 hold several roles.
+
+`Commits:` names who writes commit messages in the code repository: a
+member of the table, such as `Commits: Astra`, or a command when the whole
+value is in backticks. `zcommit` says how to call it. By default, without
+the line or with `none`, the session that commits writes the message.
 
 `Chat:` names the skill of a channel where the user follows each unit and
 answers its questions, and can say which channel. Each unit has one thread
@@ -118,10 +124,11 @@ removal. Report any retained worktree and why.
    or a redundant step you can remove. For a bug, capture the failure
    with `zprove` before editing. If the cause is unclear, use `zdebug`
    with that case.
-2. **Change.** Make the smallest change that reaches the goal. Commit
-   repository changes, including reports meant for the repo, with
-   `zcommit` when installed. Keep local deliverables out of disposable
-   worktrees when the requested destination allows it.
+2. **Change.** Make the smallest change that reaches the goal. Load the
+   `zcommit` skill before the first commit and follow it for every commit
+   to the repository, including reports meant for the repo. If it is not
+   installed, say so in the report. Keep local deliverables out of
+   disposable worktrees when the requested destination allows it.
 3. **Prove.** Use `zprove` to repeat the case and run local checks.
 4. **Review.** If nothing needs landing, skip to the report. Otherwise
    use `zreview` on the committed changes.

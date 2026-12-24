@@ -68,9 +68,10 @@ send the landing prompt to a replacement worker.
 
 ```
 Use the `zwork` skill on <item> from the <store> plan store. I am not
-watching. Work in <path> on branch feature/<slug>. Report the
-reviewed branch or explain why there is nothing to land. Leave worktree
-removal to me. Wait for a separate landing request.
+watching. Work in <path> on branch feature/<slug>. Load `zcommit`
+before the first commit. Report the reviewed branch or explain why there
+is nothing to land. Leave worktree removal to me. Wait for a separate
+landing request.
 ```
 
 For a **Decide first** item, add: `First settle <decision> with zcouncil

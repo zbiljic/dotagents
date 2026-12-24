@@ -1,7 +1,10 @@
 # Sessions
 
-Read `Sessions:` under `## Work` in `AGENTS.md` or `CLAUDE.md`. Project
-settings override global ones. Use the effective value for all sessions.
+Read `Sessions:` under `## Work` in the agent instructions (`AGENTS.md`,
+`CLAUDE.md` or the file your agent uses). Project settings override global
+ones. Use the effective value for all sessions. The message writer that
+`Commits:` names is not a session. `zcommit` says how to call it and what
+to do when the call fails or is denied.
 
 - If omitted, choose a native subagent or headless CLI that supports
   the member and task.

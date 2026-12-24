@@ -96,7 +96,8 @@ My own skills:
 The `work` skills use native subagents or headless CLIs by default.
 Running inside Herdr no longer selects it automatically. To opt in,
 install the `herdr` skill and add
-`- Sessions: herdr` under `## Work` in `AGENTS.md` or `CLAUDE.md`.
+`- Sessions: herdr` under `## Work` in your agent instructions (`AGENTS.md`,
+`CLAUDE.md` or the file your agent uses).
 
 For a custom session tool, point `Sessions:` at a local Markdown file
 that explains how to start, identify, prompt, wait for, resume and close
@@ -104,9 +105,16 @@ sessions. For example, `- Sessions: ./docs/tmux-sessions.md` resolves
 relative to the file containing the setting. Absolute paths and paths
 like `~/.config/agents/sessions/wezterm.md` also work.
 
+To have one model write all commit messages, name it under `## Work`:
+``- Commits: Astra, through the `zcommit` skill``, where `Astra` is a row in
+the member table. The value can also be a command, all of it in backticks,
+that reads the brief on stdin and prints the message. Without the line, the
+session that commits writes the message. `- Commits: none` in a project
+turns off a global line.
+
 The `work` skills call each other, so install the set as a whole. They read reviewer
-models, the plan store and similar choices from a `## Work` section in `AGENTS.md`; the
-`zwork` skill lists the lines.
+models, the plan store and similar choices from a `## Work` section in those
+instructions; the `zwork` skill lists the lines.
 
 Copied skills:
 

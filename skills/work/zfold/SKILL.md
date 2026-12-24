@@ -48,6 +48,9 @@ stop before creating a backup or worktree.
 The tree is the same, so the proof and the review still hold. Do not run
 the review again because of a fold.
 
+Write new and changed messages with the `zcommit` skill when it is
+installed.
+
 Keep authorship. Do not fold one author's commit into another author's
 unless the user asked for it.
 
@@ -93,8 +96,7 @@ One commit is the right answer only when the change has no meaningful
 order inside it. Do not squash everything into one because it is easy.
 
 Each commit that remains should build. Check where that is cheap, with
-`git rebase --exec '<check>' <start>`. Write the messages by the `zcommit`
-rules when that skill is installed.
+`git rebase --exec '<check>' <start>`.
 
 ## Split
 
