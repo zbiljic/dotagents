@@ -30,7 +30,9 @@ Keep Git's `fixup!`, `squash!` and `amend!` subjects intact at any length for
 autosquash. Apply these rules to other subjects.
 
 - Name the primary outcome in concrete terms a maintainer would search
-  for in `git log`. Use the project's names for the affected behavior.
+  for in `git log`. Say it in the words of someone who uses the project,
+  not terms coined in this change: `encrypt backups on protected targets`,
+  not `protect the objects of a target`.
 - Match the subject format in `git log -8 --format=%s`. Without a clear
   style, use Conventional Commits, e.g. `fix(auth): refresh token before expiry`.
 - Use the imperative, a lowercase description and no trailing period.
@@ -41,7 +43,9 @@ autosquash. Apply these rules to other subjects.
 
 ## Body
 
-Read the message as a maintainer scanning `git log` without the diff.
+Read the message as a maintainer scanning `git log` without the diff, the
+plan or your session. Explain or replace any term they would have to look
+up. Leave design detail to the docs and code comments.
 Use the subject alone for self-explanatory changes, even a mechanical
 rename across many files.
 
@@ -51,7 +55,7 @@ changes and why it matters. For a new workflow, describe how the parts
 work together. Even a small fix may need a sentence about a failure
 mode, trade-off or migration step. Use only facts supported by the
 change or task context. Skip file lists, test walkthroughs and local
-Git housekeeping.
+Git housekeeping. Aim for 60 words or fewer, never over 100.
 
 Leave a blank line after the subject. Use short prose or bullets without
 headings. Wrap at 72 characters except for unbreakable URLs, commands or
